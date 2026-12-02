@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site must run self-hosted on a Tehran server without VPN: no external CDNs, remote fonts, or third-party services; fonts are bundled via @fontsource.
+- Site content (names, articles, weekly plan) lives in src/data/site.ts so the owner can edit it from the terminal.
+- UI is Persian, RTL (`dir="rtl"` on <html>).
