@@ -5,6 +5,7 @@ const nav = [
   { to: "/", label: "خانه" },
   { to: "/articles", label: "مقاله‌ها" },
   { to: "/plan", label: "برنامه درسی" },
+  { to: "/timer", label: "تایمر مطالعه" },
 ] as const;
 
 export function SiteHeader() {
