@@ -1,0 +1,36 @@
+// Edit the quoted text below. Empty lists hide sections; never invent results or office hours.
+export type OfficeHour = { weekday: number; start: string; end: string; slotMinutes: number }; // Sunday=0, Saturday=6. Tehran time.
+export type Story = { id: string; year: string; name: string; field: string; university: string; line1: string; line2: string; line3: string; photo?: string };
+export const siteConfig = {
+  name: "آکادمی تحصیلی مجتبی حسینیان",
+  department: "دپارتمان مشاوره تحصیلی مجتبی حسینیان",
+  counselor: "مجتبی حسینیان",
+  school: "", // TODO: replace with your actual school name, or leave empty.
+  phone: "0914 830 0070",
+  instagram: "mojtaba.hosseiniyan",
+  logo: "", // Optional local image inside public/brand/. Wordmark used if absent.
+  channels: { eitaa: "", bale: "", telegram: "" }, // Plain profile links only.
+  officeHours: [] as OfficeHour[], // TODO: replace with confirmed hours. No hours are assumed.
+  unavailableDates: [] as string[], // Confirmed closures, YYYY-MM-DD (Gregorian).
+  occupiedSlots: [] as string[], // Confirmed occupied ISO timestamps. Requests are NOT confirmed reservations.
+  thursdayWeekend: false,
+  announcements: [] as string[], // TODO: add verified announcements.
+  events: [] as { title: string; date: string; description: string }[], // TODO: add verified events.
+  statistics: [] as { label: string; value: number }[], // Verified figures only.
+  // Publish students' names/photos only with their (and a parent's) consent.
+  // TODO: replace these deliberately obvious placeholders only after obtaining consent.
+  stories: [{ id: "sample", year: "۱۴۰۵", name: "نام دانش‌آموز", field: "رشته نمونه", university: "نام دانشگاه", line1: "رتبه …", line2: "رشته تحصیلی …", line3: "دانشگاه …" }] as Story[],
+  officialGuidance: "https://my.medu.ir",
+  officialLinks: [{ label: "سازمان سنجش آموزش کشور", url: "https://www.sanjesh.org" }, { label: "پنجره خدمات آموزش‌وپرورش", url: "https://my.medu.ir" }],
+  resources: [] as { title: string; url: string }[],
+  emergency: [{ name: "اورژانس اجتماعی", phone: "123" }, { name: "مشاوره بهزیستی", phone: "1480" }, { name: "اورژانس پزشکی", phone: "115" }],
+  privacy: "یادداشت‌ها، برنامه و پاسخ‌های شما فقط در همین مرورگر ذخیره می‌شوند. هیچ داده‌ای از این سایت به سرور ارسال نمی‌شود. پیام رزرو و کد همراه فقط با انتخاب شما به اشتراک گذاشته می‌شوند. رازداری گفتگو با مشاور تابع قوانین مدرسه است؛ در موارد خطر برای خود یا دیگران، ممکن است کمک یک فرد مسئول لازم باشد.", // Review with the school's counselor.
+  faq: [
+    { q: "برای رزرو نوبت به ثبت‌نام نیاز دارم؟", a: "خیر. پیام درخواست را آماده کنید و از راه ارتباطی دلخواه برای مشاور بفرستید. نوبت پس از تأیید مشاور قطعی می‌شود." },
+    { q: "قطب‌نمای تحصیلی یک آزمون رسمی است؟", a: "خیر. ابزاری غیررسمی برای خودشناسی است. انتخاب رشته را با راهنمایی مشاور و اطلاعات رسمی انجام دهید." },
+    { q: "پاسخ‌ها و برنامه من کجا می‌ماند؟", a: "فقط در مرورگر همین دستگاه. از صفحه حریم خصوصی می‌توانید همه داده‌های ذخیره‌شده را پاک کنید." },
+    { q: "اولیا هم می‌توانند نوبت بگیرند؟", a: "بله. در بخش ویژه والدین، درخواست نوبت اولیا را انتخاب کنید." },
+  ],
+  tips: ["پیش از شروع، فقط یک هدف کوچک و روشن برای این جلسه بنویسید.", "کتاب را ببندید و آنچه یاد گرفته‌اید با زبان خودتان توضیح دهید.", "اشتباه امروز را در دفتر غلط‌ها ثبت کنید؛ فردا دوباره آن را حل کنید.", "استراحت و خواب کافی بخشی از برنامه مطالعه شما هستند.", "مرور کوتاه و تکرارشونده، از یک مرور طولانی مؤثرتر است."],
+  features: { studio: true, compass: true },
+};

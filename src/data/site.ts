@@ -1,8 +1,6 @@
 // اطلاعات اصلی سایت؛ برای تغییر نام‌ها فقط همین فایل را ویرایش کنید.
-export const site = {
-  counselor: "حسینیان",
-  title: "مشاوره تحصیلی حسینیان",
-};
+import { siteConfig } from "@/config/siteConfig";
+export const site = { counselor: siteConfig.counselor, title: siteConfig.name };
 
 export type Article = {
   slug: string;
