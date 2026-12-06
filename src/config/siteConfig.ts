@@ -39,6 +39,10 @@ export const siteConfig = {
   phone: "0914 830 0070",
   instagram: "mojtaba.hosseiniyan",
   logo: "", // Optional local image inside public/brand/. Wordmark used if absent.
+  // Counselor portrait shown on the home profile card, above the name.
+  // Put the file inside public/brand/ and write its path here, e.g. "brand/counselor.png".
+  // Leave "" to show the plain silhouette instead. Publish only with the counselor's consent.
+  counselorPhoto: "brand/counselor.png",
   channels: { eitaa: "", bale: "", telegram: "" }, // Plain profile links only.
   officeHours: [] as OfficeHour[], // TODO: replace with confirmed hours. No hours are assumed.
   unavailableDates: [] as string[], // Confirmed closures, YYYY-MM-DD (Gregorian).

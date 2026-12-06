@@ -369,7 +369,20 @@
     padding: 28px 20px 62px;
   }
   .hero-badge {
-    display: none;
+    width: min(320px, 100%);
+    margin-inline: auto;
+  }
+  .hero-badge .id-card {
+    padding: 62px 20px 56px;
+    margin-top: 54px;
+  }
+  .hero-badge .id-avatar {
+    width: 108px;
+    height: 108px;
+    top: -54px;
+  }
+  .hero-badge .id-tab {
+    height: 38px;
   }
   .page-title {
     font-size: 1.875rem;

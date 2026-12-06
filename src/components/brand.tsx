@@ -117,17 +117,23 @@ export function IdCard({
   line2,
   line3,
 }: {
-  photo?: string;
+  photo?: string | undefined;
   name: string;
   line1: string;
   line2: string;
   line3: string;
 }) {
+  const [photoFailed, setPhotoFailed] = useState(false);
   return (
     <div className="id-card">
       <div className="id-avatar">
-        {photo ? (
-          <img src={photo} alt={name} className="size-full object-cover" />
+        {photo && !photoFailed ? (
+          <img
+            src={photo}
+            alt={name}
+            className="size-full object-cover"
+            onError={() => setPhotoFailed(true)}
+          />
         ) : (
           <UserRound className="size-14 text-muted-foreground" strokeWidth={1} />
         )}
