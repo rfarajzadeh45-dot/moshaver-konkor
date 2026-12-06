@@ -31,5 +31,15 @@ use the editor.
 
 ## Project rules
 - Site must run self-hosted on a Tehran server without VPN: no external CDNs, remote fonts, or third-party services; fonts are bundled via @fontsource.
-- Site content (names, articles, weekly plan) lives in src/data/site.ts so the owner can edit it from the terminal.
+- Owner-editable contact, availability, practical service details, courses and safety copy live in src/config/siteConfig.ts; educational arrays live in src/data so views remain reusable.
+- Preserve TanStack Start and file routing; prerender every concrete public route for static root hosting because replacing the router breaks the platform runtime.
+- All browser persistence goes through the versioned, guarded storage wrapper; browser APIs execute only in effects and event handlers so prerender contains no private state.
+- All questionnaires use QuizEngine and the validated HM1 share format; no name or private note enters share codes.
+- All seven services share ServicePage, with service data separate from configuration; unknown slugs must throw notFound.
+- Keep the semantic green/teal/signal/paper tokens in styles.css and bundled Vazirmatn; page code must not hardcode color values.
+- Use the outlined frame, overlapping badge, circle icons and pill controls consistently because these are the shared visual language.
+- Keep a single main in the root shell and use existing accessible controls with named icon buttons.
+- Service requests use the shared MessageComposer and remain explicitly unconfirmed until the counselor replies.
+- Canvas story exports are generated locally from semantic brand tokens and bundled fonts; revoke uploaded object URLs after use.
+- Do not introduce application tracking, backend calls or external asset loads; external services are plain user-activated links only.
 - UI is Persian, RTL (`dir="rtl"` on <html>).

@@ -14,5 +14,39 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    pages: [
+      ...[
+        "/",
+        "/book",
+        "/compass",
+        "/counselor-view",
+        "/stories",
+        "/studio",
+        "/privacy",
+        "/help",
+        "/planner",
+        "/tools",
+        "/majors",
+        "/calm",
+        "/parents",
+        "/library",
+        "/articles",
+        "/plan",
+        "/timer",
+      ].map((path) => ({ path })),
+      ...[
+        "academic-counseling",
+        "study-methods",
+        "academic-guidance",
+        "talent-discovery",
+        "parents",
+        "growth-courses",
+        "business-coaching",
+      ].map((slug) => ({ path: `/services/${slug}` })),
+      ...["pomodoro", "exam-night", "weekly-plan", "stress"].map((slug) => ({
+        path: `/articles/${slug}`,
+      })),
+    ],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });

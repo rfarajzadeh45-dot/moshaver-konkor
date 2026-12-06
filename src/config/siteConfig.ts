@@ -1,6 +1,36 @@
 // Edit the quoted text below. Empty lists hide sections; never invent results or office hours.
 export type OfficeHour = { weekday: number; start: string; end: string; slotMinutes: number }; // Sunday=0, Saturday=6. Tehran time.
-export type Story = { id: string; year: string; name: string; field: string; university: string; line1: string; line2: string; line3: string; photo?: string };
+export type Story = {
+  id: string;
+  year: string;
+  name: string;
+  field: string;
+  university: string;
+  line1: string;
+  line2: string;
+  line3: string;
+  photo?: string;
+};
+export type ServiceDetails = {
+  price?: string;
+  duration?: string;
+  sessions?: string;
+  address?: string;
+  hours?: string;
+  channels?: string[];
+  availability?: string;
+};
+export type Course = {
+  id: string;
+  title: string;
+  track: "فردی" | "سازمانی" | "مدارس";
+  format: string;
+  audience: string;
+  duration?: string;
+  start?: string;
+  status: "ثبت‌نام باز" | "به‌زودی";
+  placeholder?: boolean;
+};
 export const siteConfig = {
   name: "آکادمی تحصیلی مجتبی حسینیان",
   department: "دپارتمان مشاوره تحصیلی مجتبی حسینیان",
@@ -19,18 +49,94 @@ export const siteConfig = {
   statistics: [] as { label: string; value: number }[], // Verified figures only.
   // Publish students' names/photos only with their (and a parent's) consent.
   // TODO: replace these deliberately obvious placeholders only after obtaining consent.
-  stories: [{ id: "sample", year: "۱۴۰۵", name: "نام دانش‌آموز", field: "رشته نمونه", university: "نام دانشگاه", line1: "رتبه …", line2: "رشته تحصیلی …", line3: "دانشگاه …" }] as Story[],
+  stories: [
+    {
+      id: "sample",
+      year: "۱۴۰۵",
+      name: "نام دانش‌آموز",
+      field: "رشته نمونه",
+      university: "نام دانشگاه",
+      line1: "رتبه …",
+      line2: "رشته تحصیلی …",
+      line3: "دانشگاه …",
+    },
+  ] as Story[],
   officialGuidance: "https://my.medu.ir",
-  officialLinks: [{ label: "سازمان سنجش آموزش کشور", url: "https://www.sanjesh.org" }, { label: "پنجره خدمات آموزش‌وپرورش", url: "https://my.medu.ir" }],
-  resources: [] as { title: string; url: string }[],
-  emergency: [{ name: "اورژانس اجتماعی", phone: "123" }, { name: "مشاوره بهزیستی", phone: "1480" }, { name: "اورژانس پزشکی", phone: "115" }],
-  privacy: "یادداشت‌ها، برنامه و پاسخ‌های شما فقط در همین مرورگر ذخیره می‌شوند. هیچ داده‌ای از این سایت به سرور ارسال نمی‌شود. پیام رزرو و کد همراه فقط با انتخاب شما به اشتراک گذاشته می‌شوند. رازداری گفتگو با مشاور تابع قوانین مدرسه است؛ در موارد خطر برای خود یا دیگران، ممکن است کمک یک فرد مسئول لازم باشد.", // Review with the school's counselor.
-  faq: [
-    { q: "برای رزرو نوبت به ثبت‌نام نیاز دارم؟", a: "خیر. پیام درخواست را آماده کنید و از راه ارتباطی دلخواه برای مشاور بفرستید. نوبت پس از تأیید مشاور قطعی می‌شود." },
-    { q: "قطب‌نمای تحصیلی یک آزمون رسمی است؟", a: "خیر. ابزاری غیررسمی برای خودشناسی است. انتخاب رشته را با راهنمایی مشاور و اطلاعات رسمی انجام دهید." },
-    { q: "پاسخ‌ها و برنامه من کجا می‌ماند؟", a: "فقط در مرورگر همین دستگاه. از صفحه حریم خصوصی می‌توانید همه داده‌های ذخیره‌شده را پاک کنید." },
-    { q: "اولیا هم می‌توانند نوبت بگیرند؟", a: "بله. در بخش ویژه والدین، درخواست نوبت اولیا را انتخاب کنید." },
+  officialLinks: [
+    { label: "سازمان سنجش آموزش کشور", url: "https://www.sanjesh.org" },
+    { label: "پنجره خدمات آموزش‌وپرورش", url: "https://my.medu.ir" },
   ],
-  tips: ["پیش از شروع، فقط یک هدف کوچک و روشن برای این جلسه بنویسید.", "کتاب را ببندید و آنچه یاد گرفته‌اید با زبان خودتان توضیح دهید.", "اشتباه امروز را در دفتر غلط‌ها ثبت کنید؛ فردا دوباره آن را حل کنید.", "استراحت و خواب کافی بخشی از برنامه مطالعه شما هستند.", "مرور کوتاه و تکرارشونده، از یک مرور طولانی مؤثرتر است."],
+  resources: [] as { title: string; url: string }[],
+  emergency: [
+    { name: "اورژانس اجتماعی", phone: "123" },
+    { name: "مشاوره بهزیستی", phone: "1480" },
+    { name: "اورژانس پزشکی", phone: "115" },
+  ],
+  privacy:
+    "یادداشت‌ها، برنامه و پاسخ‌های شما فقط در همین مرورگر ذخیره می‌شوند. هیچ داده‌ای از این سایت به سرور ارسال نمی‌شود. پیام رزرو و کد همراه فقط با انتخاب شما به اشتراک گذاشته می‌شوند. رازداری گفتگو با مشاور تابع قوانین مدرسه است؛ در موارد خطر برای خود یا دیگران، ممکن است کمک یک فرد مسئول لازم باشد.", // Review with the school's counselor.
+  faq: [
+    {
+      q: "برای رزرو نوبت به ثبت‌نام نیاز دارم؟",
+      a: "خیر. پیام درخواست را آماده کنید و از راه ارتباطی دلخواه برای مشاور بفرستید. نوبت پس از تأیید مشاور قطعی می‌شود.",
+    },
+    {
+      q: "قطب‌نمای تحصیلی یک آزمون رسمی است؟",
+      a: "خیر. ابزاری غیررسمی برای خودشناسی است. انتخاب رشته را با راهنمایی مشاور و اطلاعات رسمی انجام دهید.",
+    },
+    {
+      q: "پاسخ‌ها و برنامه من کجا می‌ماند؟",
+      a: "فقط در مرورگر همین دستگاه. از صفحه حریم خصوصی می‌توانید همه داده‌های ذخیره‌شده را پاک کنید.",
+    },
+    {
+      q: "اولیا هم می‌توانند نوبت بگیرند؟",
+      a: "بله. در بخش ویژه والدین، درخواست نوبت اولیا را انتخاب کنید.",
+    },
+  ],
+  tips: [
+    "پیش از شروع، فقط یک هدف کوچک و روشن برای این جلسه بنویسید.",
+    "کتاب را ببندید و آنچه یاد گرفته‌اید با زبان خودتان توضیح دهید.",
+    "اشتباه امروز را در دفتر غلط‌ها ثبت کنید؛ فردا دوباره آن را حل کنید.",
+    "استراحت و خواب کافی بخشی از برنامه مطالعه شما هستند.",
+    "مرور کوتاه و تکرارشونده، از یک مرور طولانی مؤثرتر است.",
+  ],
+  services: {} as Record<
+    string,
+    { common?: ServiceDetails; inPerson?: ServiceDetails; online?: ServiceDetails }
+  >, // TODO: add confirmed prices, address and hours per service slug. Empty means coordinate when booking.
+  courses: [
+    // TODO: replace these example TOPICS with confirmed courses. Not an actual course announcement.
+    {
+      id: "sample-goals",
+      title: "موضوع نمونه — هدف‌گذاری و مدیریت زمان",
+      track: "فردی",
+      format: "هماهنگ می‌شود",
+      audience: "علاقه‌مندان",
+      status: "به‌زودی",
+      placeholder: true,
+    },
+    {
+      id: "sample-communication",
+      title: "موضوع نمونه — مهارت ارتباط و کار تیمی",
+      track: "سازمانی",
+      format: "هماهنگ می‌شود",
+      audience: "تیم‌ها",
+      status: "به‌زودی",
+      placeholder: true,
+    },
+    {
+      id: "sample-emotions",
+      title: "موضوع نمونه — خودآگاهی و هیجان‌ها",
+      track: "مدارس",
+      format: "هماهنگ می‌شود",
+      audience: "مدارس",
+      status: "به‌زودی",
+      placeholder: true,
+    },
+  ] as Course[],
+  parentExercises: [
+    "این هفته، ده دقیقه بدون نصیحت فقط به تجربه روز فرزندتان گوش بدهید.",
+    "یک توافق کوچک درباره زمان گوشی با مشارکت فرزندتان بنویسید.",
+    "یک تلاش مشخص فرزندتان را ببینید و بدون مقایسه از آن قدردانی کنید.",
+  ],
   features: { studio: true, compass: true },
 };

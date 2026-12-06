@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { toFa } from "@/lib/academic";
 import { articles, site } from "@/data/site";
 
 export const Route = createFileRoute("/articles/")({
@@ -23,7 +24,9 @@ function Articles() {
         {articles.map((a) => (
           <li key={a.slug} className="py-6">
             <Link to="/articles/$slug" params={{ slug: a.slug }} className="group block">
-              <p className="text-xs font-bold text-primary">{a.category} · {a.readMinutes} دقیقه</p>
+              <p className="text-xs font-bold text-primary">
+                {a.category} · {toFa(a.readMinutes)} دقیقه
+              </p>
               <h2 className="mt-1 text-xl font-bold group-hover:text-primary">{a.title}</h2>
               <p className="mt-1 text-muted-foreground">{a.summary}</p>
             </Link>

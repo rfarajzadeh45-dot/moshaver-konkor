@@ -10,14 +10,68 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookRouteImport } from './routes/book'
+import { Route as CalmRouteImport } from './routes/calm'
+import { Route as CompassRouteImport } from './routes/compass'
+import { Route as CounselorViewRouteImport } from './routes/counselor-view'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as LibraryRouteImport } from './routes/library'
+import { Route as MajorsRouteImport } from './routes/majors'
+import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as PlanRouteImport } from './routes/plan'
+import { Route as PlannerRouteImport } from './routes/planner'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as StoriesRouteImport } from './routes/stories'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TimerRouteImport } from './routes/timer'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalmRoute = CalmRouteImport.update({
+  id: '/calm',
+  path: '/calm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompassRoute = CompassRouteImport.update({
+  id: '/compass',
+  path: '/compass',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CounselorViewRoute = CounselorViewRouteImport.update({
+  id: '/counselor-view',
+  path: '/counselor-view',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MajorsRoute = MajorsRouteImport.update({
+  id: '/majors',
+  path: '/majors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentsRoute = ParentsRouteImport.update({
+  id: '/parents',
+  path: '/parents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlanRoute = PlanRouteImport.update({
@@ -25,9 +79,34 @@ const PlanRoute = PlanRouteImport.update({
   path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlannerRoute = PlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TimerRoute = TimerRouteImport.update({
   id: '/timer',
   path: '/timer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
@@ -40,42 +119,161 @@ const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
   path: '/articles/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/book': typeof BookRoute
+  '/calm': typeof CalmRoute
+  '/compass': typeof CompassRoute
+  '/counselor-view': typeof CounselorViewRoute
+  '/help': typeof HelpRoute
+  '/library': typeof LibraryRoute
+  '/majors': typeof MajorsRoute
+  '/parents': typeof ParentsRoute
   '/plan': typeof PlanRoute
+  '/planner': typeof PlannerRoute
+  '/privacy': typeof PrivacyRoute
+  '/stories': typeof StoriesRoute
+  '/studio': typeof StudioRoute
   '/timer': typeof TimerRoute
+  '/tools': typeof ToolsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/articles/': typeof ArticlesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/book': typeof BookRoute
+  '/calm': typeof CalmRoute
+  '/compass': typeof CompassRoute
+  '/counselor-view': typeof CounselorViewRoute
+  '/help': typeof HelpRoute
+  '/library': typeof LibraryRoute
+  '/majors': typeof MajorsRoute
+  '/parents': typeof ParentsRoute
   '/plan': typeof PlanRoute
+  '/planner': typeof PlannerRoute
+  '/privacy': typeof PrivacyRoute
+  '/stories': typeof StoriesRoute
+  '/studio': typeof StudioRoute
   '/timer': typeof TimerRoute
+  '/tools': typeof ToolsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/articles': typeof ArticlesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/book': typeof BookRoute
+  '/calm': typeof CalmRoute
+  '/compass': typeof CompassRoute
+  '/counselor-view': typeof CounselorViewRoute
+  '/help': typeof HelpRoute
+  '/library': typeof LibraryRoute
+  '/majors': typeof MajorsRoute
+  '/parents': typeof ParentsRoute
   '/plan': typeof PlanRoute
+  '/planner': typeof PlannerRoute
+  '/privacy': typeof PrivacyRoute
+  '/stories': typeof StoriesRoute
+  '/studio': typeof StudioRoute
   '/timer': typeof TimerRoute
+  '/tools': typeof ToolsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/articles/': typeof ArticlesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/plan' | '/timer' | '/articles/$slug' | '/articles/'
+  fullPaths:
+    | '/'
+    | '/book'
+    | '/calm'
+    | '/compass'
+    | '/counselor-view'
+    | '/help'
+    | '/library'
+    | '/majors'
+    | '/parents'
+    | '/plan'
+    | '/planner'
+    | '/privacy'
+    | '/stories'
+    | '/studio'
+    | '/timer'
+    | '/tools'
+    | '/articles/$slug'
+    | '/services/$slug'
+    | '/articles/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/plan' | '/timer' | '/articles/$slug' | '/articles'
-  id: '__root__' | '/' | '/plan' | '/timer' | '/articles/$slug' | '/articles/'
+  to:
+    | '/'
+    | '/book'
+    | '/calm'
+    | '/compass'
+    | '/counselor-view'
+    | '/help'
+    | '/library'
+    | '/majors'
+    | '/parents'
+    | '/plan'
+    | '/planner'
+    | '/privacy'
+    | '/stories'
+    | '/studio'
+    | '/timer'
+    | '/tools'
+    | '/articles/$slug'
+    | '/services/$slug'
+    | '/articles'
+  id:
+    | '__root__'
+    | '/'
+    | '/book'
+    | '/calm'
+    | '/compass'
+    | '/counselor-view'
+    | '/help'
+    | '/library'
+    | '/majors'
+    | '/parents'
+    | '/plan'
+    | '/planner'
+    | '/privacy'
+    | '/stories'
+    | '/studio'
+    | '/timer'
+    | '/tools'
+    | '/articles/$slug'
+    | '/services/$slug'
+    | '/articles/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BookRoute: typeof BookRoute
+  CalmRoute: typeof CalmRoute
+  CompassRoute: typeof CompassRoute
+  CounselorViewRoute: typeof CounselorViewRoute
+  HelpRoute: typeof HelpRoute
+  LibraryRoute: typeof LibraryRoute
+  MajorsRoute: typeof MajorsRoute
+  ParentsRoute: typeof ParentsRoute
   PlanRoute: typeof PlanRoute
+  PlannerRoute: typeof PlannerRoute
+  PrivacyRoute: typeof PrivacyRoute
+  StoriesRoute: typeof StoriesRoute
+  StudioRoute: typeof StudioRoute
   TimerRoute: typeof TimerRoute
+  ToolsRoute: typeof ToolsRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
 }
 
@@ -88,6 +286,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calm': {
+      id: '/calm'
+      path: '/calm'
+      fullPath: '/calm'
+      preLoaderRoute: typeof CalmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compass': {
+      id: '/compass'
+      path: '/compass'
+      fullPath: '/compass'
+      preLoaderRoute: typeof CompassRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/counselor-view': {
+      id: '/counselor-view'
+      path: '/counselor-view'
+      fullPath: '/counselor-view'
+      preLoaderRoute: typeof CounselorViewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/majors': {
+      id: '/majors'
+      path: '/majors'
+      fullPath: '/majors'
+      preLoaderRoute: typeof MajorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parents': {
+      id: '/parents'
+      path: '/parents'
+      fullPath: '/parents'
+      preLoaderRoute: typeof ParentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/plan': {
       id: '/plan'
       path: '/plan'
@@ -95,11 +349,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/planner': {
+      id: '/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof PlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/timer': {
       id: '/timer'
       path: '/timer'
       fullPath: '/timer'
       preLoaderRoute: typeof TimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/articles/': {
@@ -116,14 +405,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticlesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BookRoute: BookRoute,
+  CalmRoute: CalmRoute,
+  CompassRoute: CompassRoute,
+  CounselorViewRoute: CounselorViewRoute,
+  HelpRoute: HelpRoute,
+  LibraryRoute: LibraryRoute,
+  MajorsRoute: MajorsRoute,
+  ParentsRoute: ParentsRoute,
   PlanRoute: PlanRoute,
+  PlannerRoute: PlannerRoute,
+  PrivacyRoute: PrivacyRoute,
+  StoriesRoute: StoriesRoute,
+  StudioRoute: StudioRoute,
   TimerRoute: TimerRoute,
+  ToolsRoute: ToolsRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
 }
 export const routeTree = rootRouteImport
