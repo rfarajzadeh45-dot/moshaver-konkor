@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Moshaver Konkor
+
+مشاور مدرسه ازم خواسته براش یه سایت درست کنم فقط چون میخوام بدون وی پی ان بره از سرور تهران میخوام اصافه کنم و من خودم تو کد بنویسی و من تو ترمینال تغییر بدم
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://moshaver-konkor.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c895146a-e6b3-45f1-88e1-9948dddba46d).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
