@@ -10,7 +10,7 @@ import {
   Briefcase,
   ArrowLeft,
 } from "lucide-react";
-import { services, audienceLabels, type Audience, type Service } from "@/data/services";
+import { services, type Audience, type Service } from "@/data/services";
 import { Button } from "@/components/ui/button";
 import { storage } from "@/lib/storage";
 export const serviceIcons = {
@@ -27,7 +27,7 @@ export function ServiceIcon({ service, className = "" }: { service: Service; cla
   return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }
 export function ServiceSelector() {
-  const [audience, setAudience] = useState<Audience | "all">("all");
+  const audience = "all" as Audience | "all";
   const [last, setLast] = useState<Service | null>(null);
   useEffect(() => {
     const slug = storage.read("last-service", "", (v) => typeof v === "string");
@@ -48,29 +48,8 @@ export function ServiceSelector() {
           )}
         </div>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">
-          یک گزینه را انتخاب کنید تا صفحه‌ی همان موضوع باز شود
+          خدمات آکادمی
         </p>
-      </div>
-      <div className="mb-10 flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          variant={audience === "all" ? "default" : "outline"}
-          aria-pressed={audience === "all"}
-          onClick={() => setAudience("all")}
-        >
-          همه
-        </Button>
-        {Object.entries(audienceLabels).map(([key, label]) => (
-          <Button
-            size="sm"
-            key={key}
-            variant={audience === key ? "default" : "outline"}
-            aria-pressed={audience === key}
-            onClick={() => setAudience(key as Audience)}
-          >
-            {label}
-          </Button>
-        ))}
       </div>
       <div className="service-grid">
         {services.map((s, i) => (
