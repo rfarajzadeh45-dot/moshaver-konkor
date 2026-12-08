@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   GraduationCap,
@@ -13,6 +13,7 @@ import {
 import { services, type Audience, type Service } from "@/data/services";
 import { Button } from "@/components/ui/button";
 import { storage } from "@/lib/storage";
+import { siteConfig } from "@/config/siteConfig";
 export const serviceIcons = {
   GraduationCap,
   BookOpenCheck,
@@ -47,9 +48,7 @@ export function ServiceSelector() {
             </Button>
           )}
         </div>
-        <p className="mt-3 text-sm leading-7 text-muted-foreground">
-          خدمات آکادمی
-        </p>
+        <p className="mt-3 text-sm leading-7 text-muted-foreground">خدمات آکادمی</p>
       </div>
       <div className="service-grid">
         {services.map((s, i) => (
@@ -58,7 +57,14 @@ export function ServiceSelector() {
             to="/services/$slug"
             params={{ slug: s.slug }}
             aria-label={s.title}
-            className={`service-card ${i === 0 ? "service-featured" : ""} ${audience !== "all" && !s.audiences.includes(audience) ? "service-dimmed" : ""}`}
+            style={
+              siteConfig.images.services[s.slug]
+                ? ({
+                    "--service-bg": `url(${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]})`,
+                  } as CSSProperties)
+                : undefined
+            }
+            className={`service-card ${siteConfig.images.services[s.slug] ? "service-has-bg" : ""} ${i === 0 ? "service-featured" : ""} ${audience !== "all" && !s.audiences.includes(audience) ? "service-dimmed" : ""}`}
           >
             <span className="service-icon">
               <ServiceIcon service={s} className="size-7" />

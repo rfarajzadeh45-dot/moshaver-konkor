@@ -677,3 +677,19 @@ body:has(.service-mobile-cta) footer {
   .service-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .service-poster { max-width: 220px; margin-inline: auto; }
 }
+
+.service-card.service-has-bg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: linear-gradient(to left, var(--background) 30%, color-mix(in oklab, var(--background) 55%, transparent) 65%, transparent), var(--service-bg);
+  background-size: cover, auto 230%;
+  background-position: center, left 22%;
+  background-repeat: no-repeat;
+  color: var(--foreground);
+}
+.service-card.service-has-bg .service-card-copy p { color: var(--foreground); opacity: 0.85; }
+.service-card.service-has-bg .service-icon { background: var(--background); }
+.service-card.service-has-bg { background-color: var(--background); }
+.service-card.service-featured.service-has-bg { background-size: cover, 45% auto; background-position: center, left 30%; }
+@media (max-width: 760px) { .service-card.service-featured.service-has-bg { background-size: cover, 70% auto; } }
