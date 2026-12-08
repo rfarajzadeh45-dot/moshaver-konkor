@@ -50,7 +50,7 @@ export const siteConfig = {
     heroBackground: "brand/hero-bg.svg",
     about: "", // TODO: a calm professional portrait for an "about" section, when available.
     services: {
-      "academic-counseling": "brand/posts/department.webp",
+      "academic-counseling": "",
       "talent-discovery": "brand/posts/talent.webp",
       parents: "brand/posts/parents.webp",
     } as Record<string, string>,
@@ -121,10 +121,7 @@ export const siteConfig = {
     "استراحت و خواب کافی بخشی از برنامه مطالعه شما هستند.",
     "مرور کوتاه و تکرارشونده، از یک مرور طولانی مؤثرتر است.",
   ],
-  services: {} as Record<
-    string,
-    { common?: ServiceDetails; inPerson?: ServiceDetails; online?: ServiceDetails }
-  >, // TODO: add confirmed prices, address and hours per service slug. Empty means coordinate when booking.
+  services: {} as Record<string, { common?: ServiceDetails; inPerson?: ServiceDetails; online?: ServiceDetails }>, // TODO: add confirmed prices, address and hours per service slug. Empty means coordinate when booking.
   courses: [
     // TODO: replace these example TOPICS with confirmed courses. Not an actual course announcement.
     {
