@@ -647,3 +647,33 @@ body:has(.service-mobile-cta) footer {
     padding-top: 24px;
   }
 }
+
+.hero-photo-bg {
+  background-size: cover;
+  background-position: center;
+  border-radius: 2.5rem;
+}
+.poster-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  border: 1.5px solid var(--border);
+}
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.service-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 28px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .service-poster { max-width: 220px; margin-inline: auto; }
+}

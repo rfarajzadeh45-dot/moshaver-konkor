@@ -43,3 +43,4 @@ use the editor.
 - Canvas story exports are generated locally from semantic brand tokens and bundled fonts; revoke uploaded object URLs after use.
 - Do not introduce application tracking, backend calls or external asset loads; external services are plain user-activated links only.
 - UI is Persian, RTL (`dir="rtl"` on <html>).
+- Site images live as local optimized files in public/brand/ and are mapped to named slots in siteConfig.images (rendered via SiteImage, hidden when empty) — no CDN asset pointers, because the site is self-hosted in Tehran.

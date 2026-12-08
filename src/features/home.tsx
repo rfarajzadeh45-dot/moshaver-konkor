@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { PageShell, FrameSection, DoodleBackground, IdCard } from "@/components/brand";
+import { PageShell, FrameSection, DoodleBackground, IdCard, SiteImage } from "@/components/brand";
+import { Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/siteConfig";
 import { ServiceSelector } from "@/components/service-selector";
@@ -7,7 +8,16 @@ export function HomePage() {
   return (
     <PageShell>
       <ServiceSelector />
-      <div className="hero relative mt-4">
+      <div
+        className="hero hero-photo-bg relative mt-4"
+        style={
+          siteConfig.images.heroBackground
+            ? {
+                backgroundImage: `url(${import.meta.env.BASE_URL}${siteConfig.images.heroBackground})`,
+              }
+            : undefined
+        }
+      >
         <DoodleBackground />
         <FrameSection>
           <div className="hero-inner">
@@ -38,6 +48,28 @@ export function HomePage() {
           </div>
         </FrameSection>
       </div>
+      {siteConfig.images.instagramPosts.length > 0 && (
+        <section className="py-8">
+          <div className="section-heading">
+            <h2>از صفحه اینستاگرام</h2>
+            <Button asChild variant="outline" size="sm">
+              <a
+                href={`https://instagram.com/${siteConfig.instagram}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Instagram />
+                <span dir="ltr">{siteConfig.instagram}</span>
+              </a>
+            </Button>
+          </div>
+          <div className="poster-grid">
+            {siteConfig.images.instagramPosts.map((p) => (
+              <SiteImage key={p.src} src={p.src} alt={p.alt} />
+            ))}
+          </div>
+        </section>
+      )}
     </PageShell>
   );
 }

@@ -43,6 +43,24 @@ export const siteConfig = {
   // Put the file inside public/brand/ and write its path here, e.g. "brand/counselor.png".
   // Leave "" to show the plain silhouette instead. Publish only with the counselor's consent.
   counselorPhoto: "brand/counselor.png",
+  // IMAGE SLOTS: put files in public/brand/ and write the path in the matching slot.
+  // Empty slots are simply hidden. heroBackground = wide background behind the home intro.
+  // services = one poster per service page (key = service slug). instagramPosts = home gallery.
+  images: {
+    heroBackground: "brand/hero-bg.svg",
+    about: "", // TODO: a calm professional portrait for an "about" section, when available.
+    services: {
+      "academic-counseling": "brand/posts/department.webp",
+      "talent-discovery": "brand/posts/talent.webp",
+      parents: "brand/posts/parents.webp",
+    } as Record<string, string>,
+    instagramPosts: [
+      { src: "brand/posts/department.webp", alt: "دپارتمان تحصیلی مجتبی حسینیان" },
+      { src: "brand/posts/why-us.webp", alt: "چرا حرفه‌ای‌ها مجتبی حسینیان را انتخاب می‌کنند" },
+      { src: "brand/posts/talent.webp", alt: "واقعیت‌های استعدادیابی" },
+      { src: "brand/posts/parents.webp", alt: "والدین فرهیخته، نوجوان موفق" },
+    ],
+  },
   channels: { eitaa: "", bale: "", telegram: "" }, // Plain profile links only.
   officeHours: [] as OfficeHour[], // TODO: replace with confirmed hours. No hours are assumed.
   unavailableDates: [] as string[], // Confirmed closures, YYYY-MM-DD (Gregorian).

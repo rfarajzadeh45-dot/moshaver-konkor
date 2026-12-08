@@ -11,6 +11,7 @@ import {
   Card,
   Pill,
   HelpBlock,
+  SiteImage,
 } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import {
@@ -118,8 +119,17 @@ export function ServicePage({ service }: { service: Service }) {
                   <Pill key={a}>{audienceLabels[a]}</Pill>
                 ))}
               </div>
-              <h1 className="page-title">{service.title}</h1>
-              <p className="page-subtitle">{service.tagline}</p>
+              <div className="service-hero-grid">
+                <div className="min-w-0">
+                  <h1 className="page-title">{service.title}</h1>
+                  <p className="page-subtitle">{service.tagline}</p>
+                </div>
+                <SiteImage
+                  src={siteConfig.images.services[service.slug]}
+                  alt={service.title}
+                  className="service-poster"
+                />
+              </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button asChild>
                   <Link to="/book" search={booking}>

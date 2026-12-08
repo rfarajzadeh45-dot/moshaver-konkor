@@ -218,3 +218,25 @@ export function MoreLink({
     </Button>
   );
 }
+export function SiteImage({
+  src,
+  alt,
+  className = "",
+}: {
+  src?: string | undefined;
+  alt: string;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) return null;
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}${src}`}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={cn("poster-img", className)}
+      onError={() => setFailed(true)}
+    />
+  );
+}
