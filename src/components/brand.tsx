@@ -20,7 +20,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
     <span className="inline-flex items-center gap-2">
       <GraduationCap className={compact ? "size-6" : "size-9 text-primary"} aria-hidden="true" />
       <span className={compact ? "text-sm font-black" : "text-xl font-black"}>
-        مجتبی حسینیان
+        مجتبی حسینیان مشاوری به معنای واقعی
         {!compact && <span className="block text-[10px] font-medium text-muted-foreground"> mojtaba hosseiniyan</span>}
       </span>
     </span>
