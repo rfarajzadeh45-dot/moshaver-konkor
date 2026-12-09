@@ -50,7 +50,7 @@ export const siteConfig = {
     heroBackground: "brand/hero-bg.svg",
     about: "", // TODO: a calm professional portrait for an "about" section, when available.
     services: {
-      "academic-counseling": "",
+      "academic-counseling": "brand/posts/department.webp",
       "talent-discovery": "brand/posts/talent.webp",
       parents: "brand/posts/parents.webp",
     } as Record<string, string>,
