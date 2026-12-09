@@ -692,4 +692,10 @@ body:has(.service-mobile-cta) footer {
 .service-card.service-has-bg .service-icon { background: var(--background); }
 .service-card.service-has-bg { background-color: var(--background); }
 .service-card.service-featured.service-has-bg { background-size: cover, 45% auto; background-position: center, left 30%; }
-@media (max-width: 760px) { .service-card.service-featured.service-has-bg { background-size: cover, 70% auto; } }
+@media (max-width: 760px) {
+  .service-card.service-featured.service-has-bg {
+    background-image: linear-gradient(to left, var(--background) 45%, color-mix(in oklab, var(--background) 70%, transparent) 75%, transparent), var(--service-bg);
+    background-size: cover, 58% auto;
+    background-position: center, left bottom;
+  }
+}
