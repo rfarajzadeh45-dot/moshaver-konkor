@@ -1,12 +1,5 @@
 import { useState, type ReactNode } from "react";
-import {
-  GraduationCap,
-  Instagram,
-  Phone,
-  UserRound,
-  HeartHandshake,
-  ArrowLeft,
-} from "lucide-react";
+import { GraduationCap, Instagram, Phone, UserRound, HeartHandshake, ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { siteConfig } from "@/config/siteConfig";
 import { toFa, phoneDigits } from "@/lib/academic";
@@ -27,25 +20,13 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
     <span className="inline-flex items-center gap-2">
       <GraduationCap className={compact ? "size-6" : "size-9 text-primary"} aria-hidden="true" />
       <span className={compact ? "text-sm font-black" : "text-xl font-black"}>
-        مجتبی
-        {!compact && (
-          <span className="block text-[10px] font-medium text-muted-foreground">
-            آکادمی تحصیلی حسینیان
-          </span>
-        )}
+        Hosseiniyan
+        {!compact && <span className="block text-[10px] font-medium text-muted-foreground">آکادمی تحصیلی حسینیان</span>}
       </span>
     </span>
   );
 }
-export function PageShell({
-  children,
-  title,
-  subtitle,
-}: {
-  children: ReactNode;
-  title?: string;
-  subtitle?: string;
-}) {
+export function PageShell({ children, title, subtitle }: { children: ReactNode; title?: string; subtitle?: string }) {
   return (
     <div className="page-shell reveal">
       {title && (
@@ -59,15 +40,7 @@ export function PageShell({
     </div>
   );
 }
-export function Section({
-  children,
-  title,
-  action,
-}: {
-  children: ReactNode;
-  title?: string;
-  action?: ReactNode;
-}) {
+export function Section({ children, title, action }: { children: ReactNode; title?: string; action?: ReactNode }) {
   return (
     <section className="py-8">
       {title && (
@@ -93,13 +66,7 @@ export function Pill({ children }: { children: ReactNode }) {
 export function DoodleBackground() {
   return <div className="doodle" aria-hidden="true" />;
 }
-export function FrameSection({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function FrameSection({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <section className={cn("frame-section", className)}>
       {children}
@@ -128,19 +95,12 @@ export function IdCard({
     <div className="id-card">
       <div className="id-avatar">
         {photo && !photoFailed ? (
-          <img
-            src={photo}
-            alt={name}
-            className="size-full object-cover"
-            onError={() => setPhotoFailed(true)}
-          />
+          <img src={photo} alt={name} className="size-full object-cover" onError={() => setPhotoFailed(true)} />
         ) : (
           <UserRound className="size-14 text-muted-foreground" strokeWidth={1} />
         )}
       </div>
-      <div className="rounded-full bg-primary px-3 py-3 font-black text-primary-foreground">
-        {name}
-      </div>
+      <div className="rounded-full bg-primary px-3 py-3 font-black text-primary-foreground">{name}</div>
       {[line1, line2, line3].map((line, i) => (
         <div className="badge-pill" key={i}>
           {toFa(line)}
@@ -218,15 +178,7 @@ export function MoreLink({
     </Button>
   );
 }
-export function SiteImage({
-  src,
-  alt,
-  className = "",
-}: {
-  src?: string | undefined;
-  alt: string;
-  className?: string;
-}) {
+export function SiteImage({ src, alt, className = "" }: { src?: string | undefined; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) return null;
   return (
