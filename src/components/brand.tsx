@@ -20,8 +20,10 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
     <span className="inline-flex items-center gap-2">
       <GraduationCap className={compact ? "size-6" : "size-9 text-primary"} aria-hidden="true" />
       <span className={compact ? "text-sm font-black" : "text-xl font-black"}>
-        Hosseiniyan
-        {!compact && <span className="block text-[10px] font-medium text-muted-foreground">آکادمی تحصیلی حسینیان</span>}
+        آکادمی مجتبی حسینیان
+        {!compact && (
+          <span className="block text-[10px] font-medium text-muted-foreground">آacademy mojtaba hosseiniyan</span>
+        )}
       </span>
     </span>
   );
