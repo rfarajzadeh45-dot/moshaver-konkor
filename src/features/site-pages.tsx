@@ -37,7 +37,7 @@ export function AboutPage() {
           </div>
         </FrameSection>
         <SiteImage
-          src={siteConfig.counselorPhoto}
+          src={siteConfig.images.about}
           alt={`پرتره ${siteConfig.counselor}`}
           className="about-portrait"
         />

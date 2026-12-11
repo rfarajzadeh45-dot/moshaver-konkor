@@ -146,7 +146,7 @@
   position: relative;
   border: 1.5px solid var(--foreground);
   border-radius: 2.5rem;
-  padding: 48px 36px 62px;
+  padding: 48px 36px 74px;
   margin-bottom: 28px;
 }
 .frame-label {
@@ -162,9 +162,30 @@
 }
 .frame-seal {
   position: absolute;
-  bottom: 18px;
+  bottom: 16px;
   inset-inline-start: 50%;
   transform: translateX(50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.frame-seal-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+.frame-seal-tag {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted-foreground);
 }
 .doodle {
   pointer-events: none;
@@ -238,6 +259,15 @@
   border-radius: 14px 14px 0 0;
   display: grid;
   place-items: center;
+}
+.id-tab-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
 }
 .badge-pill {
   border-radius: 999px;
@@ -366,7 +396,7 @@
     padding-top: 24px;
   }
   .frame-section {
-    padding: 28px 20px 62px;
+    padding: 28px 20px 70px;
   }
   .hero-badge {
     width: min(320px, 100%);
@@ -870,8 +900,8 @@ body:has(.service-mobile-cta) footer {
 }
 .about-portrait {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
   border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
 }
 .gallery-grid {

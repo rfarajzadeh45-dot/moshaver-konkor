@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { toFa, phoneDigits } from "@/lib/academic";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-export function BrandLogo({ compact = false }: { compact?: boolean }) {
+export function BrandLogo() {
   const [failed, setFailed] = useState(false);
   if (siteConfig.logo && !failed)
     return (
@@ -18,10 +18,10 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
     );
   return (
     <span className="inline-flex items-center gap-2">
-      <GraduationCap className={compact ? "size-6" : "size-9 text-primary"} aria-hidden="true" />
-      <span className={compact ? "text-sm font-black" : "text-xl font-black"}>
+      <GraduationCap className="size-9 text-primary" aria-hidden="true" />
+      <span className="text-xl font-black">
         مجتبی حسینیان مشاوری به معنای واقعی
-        {!compact && <span className="block text-[10px] font-medium text-muted-foreground"> mojtaba hosseiniyan</span>}
+        <span className="block text-[10px] font-medium text-muted-foreground"> mojtaba hosseiniyan</span>
       </span>
     </span>
   );
@@ -71,7 +71,11 @@ export function FrameSection({ children, className = "" }: { children: ReactNode
     <section className={cn("frame-section", className)}>
       {children}
       <div className="frame-seal">
-        <BrandLogo compact />
+        <span className="frame-seal-mark">
+          <GraduationCap className="size-4 shrink-0" aria-hidden="true" />
+          <span>{siteConfig.counselor}</span>
+        </span>
+        <span className="frame-seal-tag">مشاوری به معنای واقعی</span>
       </div>
       <span className="frame-label">{siteConfig.name}</span>
     </section>
@@ -107,7 +111,10 @@ export function IdCard({
         </div>
       ))}
       <div className="id-tab">
-        <BrandLogo compact />
+        <span className="id-tab-mark">
+          <GraduationCap className="size-3.5 shrink-0" aria-hidden="true" />
+          <span>{siteConfig.counselor}</span>
+        </span>
       </div>
     </div>
   );

@@ -61,7 +61,7 @@ export const siteConfig = {
   images: {
     heroBackground: "brand/hero-bg.svg",
     banner: "brand/banner.jpg",
-    about: "", // TODO: a calm professional portrait for an "about" section, when available.
+    about: "brand/about.webp", // Portrait shown on the "درباره ما" page.
     services: {
       "talent-discovery": "brand/posts/talent.webp",
       parents: "brand/posts/parents.webp",
