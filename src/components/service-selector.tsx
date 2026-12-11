@@ -27,7 +27,7 @@ export function ServiceIcon({ service, className = "" }: { service: Service; cla
   const Icon = serviceIcons[service.icon as keyof typeof serviceIcons] ?? Compass;
   return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }
-export function ServiceSelector({ exclude }: { exclude?: string | undefined }) {
+export function ServiceSelector({ exclude }: { exclude?: string }) {
   const shown = services.filter((s) => s.slug !== exclude);
   const [last, setLast] = useState<Service | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -50,17 +50,8 @@ export function ServiceSelector({ exclude }: { exclude?: string | undefined }) {
   }, []);
   return (
     <section id="service-selector" className="scroll-mt-28 py-8">
-      <div className="mb-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-black">چه خدمتی مدنظر دارید؟</h2>
-          {last && (
-            <Button asChild variant="outline" size="sm">
-              <Link to="/services/$slug" params={{ slug: last.slug }}>
-                ادامه‌ی مسیر
-                <ArrowLeft />
-              </Link>
-            </Button>
-          )}
+          <h2 className="text-2xl font-black"></h2>
         </div>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">خدمات آکادمی</p>
       </div>
@@ -79,23 +70,23 @@ export function ServiceSelector({ exclude }: { exclude?: string | undefined }) {
             </span>
             {siteConfig.images.services[s.slug] ? (
               <div className="service-media">
-                <img
-                  src={`${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]}`}
-                  alt={s.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="service-card-img"
+                <span
+                  className="service-media-blur"
+                  aria-hidden="true"
+                  style={{ backgroundImage: `url(${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]})` }}
                 />
+              <img
+                src={`${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]}`}
+                alt={s.title}
+                loading="lazy"
+                decoding="async"
+                className="service-card-img"
+              />
               </div>
             ) : (
               <div className="service-card-copy">
                 <h3>{s.title}</h3>
                 <p>{s.tagline}</p>
-                <ul className="service-card-points">
-                  {s.outcomes.slice(0, 5).map((o) => (
-                    <li key={o}>{o}</li>
-                  ))}
-                </ul>
                 {s.modes && (
                   <div className="mt-3 flex gap-2">
                     {s.modes.map((m) => (
