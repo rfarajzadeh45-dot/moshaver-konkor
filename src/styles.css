@@ -682,3 +682,69 @@ body:has(.service-mobile-cta) footer {
   background: var(--background);
 }
 .service-card.service-has-img .service-card-foot { padding-top: 14px; }
+
+/* Glass service cards (overrides above) */
+.service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.service-card, .service-card.service-has-img {
+  aspect-ratio: 4 / 5; min-height: 0; padding: 0; overflow: hidden;
+  grid-column: auto; display: flex; flex-direction: column;
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  border-radius: 1.5rem;
+  background: linear-gradient(155deg, color-mix(in oklab, var(--foreground) 10%, transparent), color-mix(in oklab, var(--card) 55%, transparent) 45%, color-mix(in oklab, var(--background) 70%, transparent));
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 22%, transparent), 0 18px 40px -22px var(--overlay);
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+}
+.service-card.is-in { opacity: 1; transform: none; }
+.service-card.is-in:hover, .service-card.is-in:focus-visible {
+  transform: translateY(-6px); border-color: color-mix(in oklab, var(--foreground) 32%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 30%, transparent), 0 28px 50px -24px var(--overlay);
+}
+.service-icon {
+  position: absolute; top: 12px; inset-inline-start: 12px; z-index: 3;
+  width: 40px; height: 40px; border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent);
+  background: color-mix(in oklab, var(--background) 55%, transparent); backdrop-filter: blur(8px); color: var(--foreground);
+}
+.service-icon svg { width: 20px; height: 20px; }
+.service-media { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.service-media-blur {
+  position: absolute; inset: -20px; background-size: cover; background-position: center;
+  filter: blur(22px) saturate(120%); opacity: .55;
+}
+.service-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, color-mix(in oklab, var(--background) 70%, transparent)),
+    linear-gradient(to bottom, transparent 70%, color-mix(in oklab, var(--background) 85%, transparent));
+}
+.service-card-img, .service-card.service-has-img .service-card-img {
+  position: relative; z-index: 1; width: 100%; height: 100%; max-height: none;
+  object-fit: contain; border: 0; border-radius: 0; background: transparent;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.service-card:hover .service-card-img { transform: scale(1.04) translateY(-4px); }
+.service-card-copy { flex: 1; padding: 64px 16px 0; }
+.service-card h3, .service-featured h3 { font-size: 1rem; line-height: 1.8; }
+.service-card p { font-size: .75rem; }
+.service-card-foot, .service-card.service-has-img .service-card-foot {
+  position: relative; z-index: 2; padding: 10px 14px 14px; margin-top: auto;
+}
+.service-view { border: 1px solid color-mix(in oklab, var(--foreground) 45%, transparent); background: color-mix(in oklab, var(--foreground) 8%, transparent); transition: background .3s, border-color .3s, color .3s; }
+.service-card-foot svg { transition: transform .3s; }
+.service-card:hover .service-view { border-color: var(--foreground); color: var(--foreground); background: color-mix(in oklab, var(--foreground) 16%, transparent); }
+.service-card:hover .service-card-foot svg { transform: translateX(-4px); }
+@media (max-width: 599px) {
+  .service-grid { gap: 10px; }
+  .service-card, .service-card.service-has-img { aspect-ratio: 3 / 4; border-radius: 1.1rem; }
+  .service-card-copy { padding: 56px 12px 0; }
+  .service-card-copy p, .service-card-copy .mt-3 { display: none; }
+  .service-card h3 { font-size: .85rem; }
+  .service-card-foot { padding: 8px 10px 10px !important; }
+  .service-view { padding: 6px 12px; min-height: 32px; display: inline-flex; align-items: center; }
+}
+@media (min-width: 600px) and (max-width: 1023px) { .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 1024px) {
+  .service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .service-featured:not(.service-has-img) { display: flex; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .service-card { opacity: 1 !important; transform: none !important; } }

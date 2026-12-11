@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   GraduationCap,
@@ -29,6 +29,20 @@ export function ServiceIcon({ service, className = "" }: { service: Service; cla
 }
 export function ServiceSelector() {
   const [last, setLast] = useState<Service | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const cards = gridRef.current?.querySelectorAll(".service-card") ?? [];
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach((c) => c.classList.add("is-in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => (e.isIntersecting || e.boundingClientRect.top < 0) && (e.target.classList.add("is-in"), io.unobserve(e.target))),
+      { threshold: 0.12 },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const slug = storage.read("last-service", "", (v) => typeof v === "string");
     setLast(services.find((s) => s.slug === slug) ?? null);
@@ -49,19 +63,26 @@ export function ServiceSelector() {
         </div>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">خدمات آکادمی</p>
       </div>
-      <div className="service-grid">
+      <div className="service-grid" ref={gridRef}>
         {services.map((s, i) => (
           <Link
             key={s.slug}
             to="/services/$slug"
             params={{ slug: s.slug }}
             aria-label={s.title}
-            className={`service-card ${siteConfig.images.services[s.slug] ? "service-has-img" : ""} ${i === 0 ? "service-featured" : ""}`}
+            className={`service-card ${siteConfig.images.services[s.slug] ? "service-has-img" : ""}`}
+            style={{ transitionDelay: `${i * 60}ms` }}
           >
             <span className="service-icon">
               <ServiceIcon service={s} className="size-7" />
             </span>
             {siteConfig.images.services[s.slug] ? (
+              <div className="service-media">
+                <span
+                  className="service-media-blur"
+                  aria-hidden="true"
+                  style={{ backgroundImage: `url(${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]})` }}
+                />
               <img
                 src={`${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]}`}
                 alt={s.title}
@@ -69,6 +90,7 @@ export function ServiceSelector() {
                 decoding="async"
                 className="service-card-img"
               />
+              </div>
             ) : (
               <div className="service-card-copy">
                 <h3>{s.title}</h3>
