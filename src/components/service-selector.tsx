@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   GraduationCap,
@@ -10,7 +10,7 @@ import {
   Briefcase,
   ArrowLeft,
 } from "lucide-react";
-import { services, type Audience, type Service } from "@/data/services";
+import { services, type Service } from "@/data/services";
 import { Button } from "@/components/ui/button";
 import { storage } from "@/lib/storage";
 import { siteConfig } from "@/config/siteConfig";
@@ -28,7 +28,6 @@ export function ServiceIcon({ service, className = "" }: { service: Service; cla
   return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }
 export function ServiceSelector() {
-  const audience = "all" as Audience | "all";
   const [last, setLast] = useState<Service | null>(null);
   useEffect(() => {
     const slug = storage.read("last-service", "", (v) => typeof v === "string");
@@ -57,34 +56,37 @@ export function ServiceSelector() {
             to="/services/$slug"
             params={{ slug: s.slug }}
             aria-label={s.title}
-            style={
-              siteConfig.images.services[s.slug]
-                ? ({
-                    "--service-bg": `url(${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]})`,
-                  } as CSSProperties)
-                : undefined
-            }
-            className={`service-card ${siteConfig.images.services[s.slug] ? "service-has-bg" : ""} ${i === 0 ? "service-featured" : ""} ${audience !== "all" && !s.audiences.includes(audience) ? "service-dimmed" : ""}`}
+            className={`service-card ${siteConfig.images.services[s.slug] ? "service-has-img" : ""} ${i === 0 ? "service-featured" : ""}`}
           >
             <span className="service-icon">
               <ServiceIcon service={s} className="size-7" />
             </span>
-            <div className="service-card-copy">
-              <h3>{s.title}</h3>
-              <p>{s.tagline}</p>
-              {s.modes && (
-                <div className="mt-3 flex gap-2">
-                  {s.modes.map((m) => (
-                    <span
-                      key={m}
-                      className="rounded-full border border-current px-3 py-1 text-[10px]"
-                    >
-                      {m}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
+            {siteConfig.images.services[s.slug] ? (
+              <img
+                src={`${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]}`}
+                alt={s.title}
+                loading="lazy"
+                decoding="async"
+                className="service-card-img"
+              />
+            ) : (
+              <div className="service-card-copy">
+                <h3>{s.title}</h3>
+                <p>{s.tagline}</p>
+                {s.modes && (
+                  <div className="mt-3 flex gap-2">
+                    {s.modes.map((m) => (
+                      <span
+                        key={m}
+                        className="rounded-full border border-current px-3 py-1 text-[10px]"
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             <div className="service-card-foot">
               <span className="service-view">مشاهده</span>
               <ArrowLeft className="size-5" />

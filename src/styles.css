@@ -497,19 +497,17 @@
   margin-top: auto;
 }
 .service-view {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: transparent;
+  color: var(--foreground);
+  border: 1.5px solid var(--foreground);
   border-radius: 999px;
-  padding: 6px 16px;
+  padding: 5px 16px;
   font-size: 11px;
   font-weight: 900;
 }
 .service-featured {
   grid-column: 1/-1;
   min-height: 190px;
-  background: var(--primary);
-  color: var(--primary-foreground);
-  border-color: var(--primary);
   padding: 30px 28px;
 }
 .service-featured .service-icon {
@@ -519,14 +517,9 @@
   font-size: 1.45rem;
 }
 .service-featured p {
-  color: var(--primary-foreground);
-  opacity: 0.85;
   max-width: 620px;
 }
-.service-featured .service-view {
-  background: var(--brand-green);
-  color: var(--brand-white);
-}
+.service-card:hover .service-view { border-color: var(--primary); color: var(--primary); }
 .service-dimmed {
   opacity: 0.35;
 }
@@ -577,14 +570,14 @@ body:has(.service-mobile-cta) footer {
   .service-card {
     padding: 48px 28px 24px;
   }
-  .service-featured {
+  .service-featured:not(.service-has-img) {
     display: grid;
     grid-template-columns: 1fr auto;
     min-height: 175px;
     padding: 30px 90px 30px 30px;
     align-items: center;
   }
-  .service-featured .service-icon {
+  .service-featured:not(.service-has-img) .service-icon {
     top: 50%;
     inset-inline-start: 22px;
     transform: translateY(-50%);
@@ -678,24 +671,14 @@ body:has(.service-mobile-cta) footer {
   .service-poster { max-width: 220px; margin-inline: auto; }
 }
 
-.service-card.service-has-bg {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background-image: linear-gradient(to left, var(--background) 30%, color-mix(in oklab, var(--background) 55%, transparent) 65%, transparent), var(--service-bg);
-  background-size: cover, auto 230%;
-  background-position: center, left 22%;
-  background-repeat: no-repeat;
-  color: var(--foreground);
+.service-card.service-has-img { padding: 40px 14px 16px; background: var(--card); }
+.service-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  border-radius: 1.25rem;
+  background: var(--background);
 }
-.service-card.service-has-bg .service-card-copy p { color: var(--foreground); opacity: 0.85; }
-.service-card.service-has-bg .service-icon { background: var(--background); }
-.service-card.service-has-bg { background-color: var(--background); }
-.service-card.service-featured.service-has-bg { background-size: cover, 45% auto; background-position: center, left 30%; }
-@media (max-width: 760px) {
-  .service-card.service-featured.service-has-bg {
-    background-image: linear-gradient(to left, var(--background) 45%, color-mix(in oklab, var(--background) 70%, transparent) 75%, transparent), var(--service-bg);
-    background-size: cover, 58% auto;
-    background-position: center, left bottom;
-  }
-}
+.service-card.service-has-img .service-card-foot { padding-top: 14px; }
