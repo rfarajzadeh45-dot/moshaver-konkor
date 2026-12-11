@@ -1,10 +1,22 @@
 import { useState, type ReactNode } from "react";
-import { GraduationCap, Instagram, Phone, UserRound, HeartHandshake, ArrowLeft } from "lucide-react";
+import { Instagram, Phone, UserRound, HeartHandshake, ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { siteConfig } from "@/config/siteConfig";
 import { toFa, phoneDigits } from "@/lib/academic";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+// The brand monogram is a local file in public/brand/. It is painted with the
+// surrounding text colour (currentColor) so it follows every theme automatically.
+const MARK_URL = `url("${import.meta.env.BASE_URL}brand/mark.png")`;
+export function BrandMark({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("brand-mark", className)}
+      style={{ WebkitMaskImage: MARK_URL, maskImage: MARK_URL }}
+    />
+  );
+}
 export function BrandLogo() {
   const [failed, setFailed] = useState(false);
   if (siteConfig.logo && !failed)
@@ -18,9 +30,11 @@ export function BrandLogo() {
     );
   return (
     <span className="inline-flex items-center gap-2">
-      <GraduationCap className="size-9 text-primary" aria-hidden="true" />
+      <BrandMark className="brand-mark-accent h-7 text-primary" />
       <span className="text-xl font-black">
-        مجتبی حسینیان مشاوری به معنای واقعی
+        مجتبی حسینیان
+        <br />
+        مشاوری به معنای واقعی
         <span className="block text-[10px] font-medium text-muted-foreground"> mojtaba hosseiniyan</span>
       </span>
     </span>
@@ -72,7 +86,7 @@ export function FrameSection({ children, className = "" }: { children: ReactNode
       {children}
       <div className="frame-seal">
         <span className="frame-seal-mark">
-          <GraduationCap className="size-4 shrink-0" aria-hidden="true" />
+          <BrandMark className="h-4 shrink-0" />
           <span>{siteConfig.counselor}</span>
         </span>
         <span className="frame-seal-tag">مشاوری به معنای واقعی</span>
@@ -112,7 +126,7 @@ export function IdCard({
       ))}
       <div className="id-tab">
         <span className="id-tab-mark">
-          <GraduationCap className="size-3.5 shrink-0" aria-hidden="true" />
+          <BrandMark className="h-3.5 shrink-0" />
           <span>{siteConfig.counselor}</span>
         </span>
       </div>

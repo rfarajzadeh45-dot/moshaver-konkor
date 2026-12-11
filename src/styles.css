@@ -187,6 +187,44 @@
   line-height: 1.4;
   color: var(--muted-foreground);
 }
+/* Brand monogram: painted with the surrounding text colour, keeps its own ratio.
+   Kept inside @layer components so size utilities at the call site can override it. */
+@layer components {
+  .brand-mark {
+    display: inline-block;
+    flex: none;
+    width: auto;
+    height: 1.5rem;
+    aspect-ratio: 2.206 / 1;
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+  }
+}
+/* Inside the circular icon badges the mark must stay clear of the ring. */
+.service-icon .brand-mark,
+.tool-icon .brand-mark {
+  height: 1.05rem;
+  width: auto;
+}
+.site-banner-icon .brand-mark {
+  height: 0.68rem;
+  width: auto;
+}
+/* The accent mark needs the deep brand tone on the light paper theme. */
+:root[data-theme="paper"] .brand-mark-accent {
+  background-color: var(--brand-green);
+}
+@media (max-width: 640px) {
+  .site-header .brand-mark {
+    height: 1.15rem;
+    width: auto;
+  }
+}
 .doodle {
   pointer-events: none;
   position: absolute;

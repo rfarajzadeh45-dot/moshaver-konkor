@@ -23,7 +23,7 @@ export const audienceLabels: Record<Audience, string> = {
 export const services: Service[] = [
   {
     slug: "academic-counseling",
-    icon: "GraduationCap",
+    icon: "BrandMark",
     title: "مشاوره تحصیلی (حضوری و آنلاین)",
     tagline: "برنامه‌ی شخصی‌سازی‌شده برای پیشرفت درسی، حضوری یا آنلاین",
     audiences: ["student", "parent"],

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { services, type Service } from "@/data/services";
 import { siteConfig } from "@/config/siteConfig";
+import { BrandMark } from "@/components/brand";
 export const serviceIcons = {
   GraduationCap,
   BookOpenCheck,
@@ -22,6 +23,7 @@ export const serviceIcons = {
   Briefcase,
 };
 export function ServiceIcon({ service, className = "" }: { service: Service; className?: string }) {
+  if (service.icon === "BrandMark") return <BrandMark className={className} />;
   const Icon = serviceIcons[service.icon as keyof typeof serviceIcons] ?? Compass;
   return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }
