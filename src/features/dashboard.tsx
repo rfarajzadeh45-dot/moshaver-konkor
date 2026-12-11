@@ -7,6 +7,7 @@ import { jalali, toFa } from "@/lib/academic";
 import { Card, PageShell, Pill } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { ChatBox } from "@/components/chat-box";
+import { SignOutButton } from "@/components/sign-out-button";
 
 const statusLabels = {
   pending: "در انتظار بررسی مشاور",
@@ -105,7 +106,10 @@ export function DashboardPage() {
   if (!profile) return <PageShell title="حساب من"><Card>{error || "در حال دریافت اطلاعات…"}</Card></PageShell>;
   return (
     <PageShell title={`سلام ${profile.full_name || "همراه عزیز"}`} subtitle="نوبت‌ها، برنامه مشاور و گفتگوی خصوصی شما در این صفحه است.">
-      {isAdmin && <Button asChild className="mb-6"><Link to="/admin"><ShieldCheck /> ورود به پنل مدیریت</Link></Button>}
+      <div className="mb-6 flex flex-wrap gap-2">
+        {isAdmin && <Button asChild><Link to="/admin"><ShieldCheck /> ورود به پنل مدیریت</Link></Button>}
+        <SignOutButton className="border border-border" />
+      </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="mb-5 text-xl">مشخصات من</h2>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canJoinMeeting, countdownParts, parseCounselorDateTime } from "@/lib/portal";
+import { appointmentUpdateInput, canJoinMeeting, countdownParts, messageInput, parseCounselorDateTime } from "@/lib/portal";
 
 const start = "2026-12-12T15:00:00.000Z";
 
@@ -22,6 +22,17 @@ describe("meeting access", () => {
       minutes: 1,
       seconds: 53,
     });
+  });
+});
+
+describe("private booking and chat rules", () => {
+  it("requires a scheduled time before an appointment can be approved", () => {
+    expect(appointmentUpdateInput.safeParse({ id: crypto.randomUUID(), status: "approved", scheduledAt: null, meetingUrl: null, durationMinutes: 60 }).success).toBe(false);
+  });
+
+  it("rejects an attachment path belonging to another student", () => {
+    const studentId = crypto.randomUUID();
+    expect(messageInput.safeParse({ studentId, body: "", kind: "image", attachmentPath: `${crypto.randomUUID()}/photo.png`, attachmentName: "photo.png" }).success).toBe(false);
   });
 });
 

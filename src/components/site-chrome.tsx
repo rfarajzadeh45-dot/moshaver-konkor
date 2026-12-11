@@ -11,11 +11,9 @@ import {
   ChevronDown,
   BookOpen,
   UserRound,
-  LogOut,
 } from "lucide-react";
-import { useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/auth-context";
+import { SignOutButton } from "@/components/sign-out-button";
 import { siteConfig } from "@/config/siteConfig";
 import { services } from "@/data/services";
 import { techniques } from "@/data/resources";
@@ -101,22 +99,14 @@ function AllPages({ close }: { close: () => void }) {
 }
 function AccountControls() {
   const { user, ready } = useAuth();
-  const queryClient = useQueryClient();
-  const navigate = useNavigate();
   if (!ready) return null;
   if (!user) {
     return <Button asChild variant="ghost" className="h-11 w-11 px-0 sm:w-auto sm:px-5" title="ورود"><Link to="/auth"><UserRound /><span className="hidden sm:inline">ورود</span></Link></Button>;
   }
-  async function signOut() {
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    await supabase.auth.signOut();
-    await navigate({ to: "/auth", replace: true });
-  }
   return (
     <div className="flex items-center gap-1">
       <Button asChild variant="ghost" title="حساب من"><Link to="/dashboard"><UserRound /><span className="hidden xl:inline">حساب من</span></Link></Button>
-      <Button variant="ghost" size="icon" aria-label="خروج از حساب" title="خروج از حساب" onClick={() => void signOut()}><LogOut /></Button>
+      <SignOutButton compact className="hidden sm:inline-flex" />
     </div>
   );
 }

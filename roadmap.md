@@ -12,12 +12,12 @@
 - [x] Add AI Gateway service guide with validated input and local fallback
 - [x] Verify new routes and the complete recommendation flow in the browser
 - [ ] Add the user's new gallery photos after they are uploaded (blocked: photos not yet provided)
-- [ ] Add email accounts, private student profiles and secure counselor role
-- [ ] Add authenticated booking with Telegram approval/rejection and scheduled time
-- [ ] Add student dashboard with countdown, counselor plan and external meeting link
-- [ ] Add counselor user management and private text/media/voice messaging
-- [ ] Register and verify the Telegram webhook, then test the complete booking flow
-- [ ] Grant admin automatically to the first two registered accounts; later signups are students
+- [x] Add email accounts, private student profiles and secure counselor role
+- [x] Add authenticated booking with Telegram approval/rejection and scheduled time
+- [x] Add student dashboard with countdown, counselor plan and external meeting link
+- [x] Add counselor user management and private text/media messaging; voice recording UI included but microphone capture not browser-tested
+- [ ] Register and verify the Telegram webhook; end-to-end bot approval waits for the counselor to connect their Telegram chat
+- [x] Grant admin automatically to the first two registered accounts; later signups are students (verified with three temporary users, then cleaned up)
 
 ## Deliberate cuts
 - Offline/PWA, XP badges, automatic timetable generation, streak counter, and service-finder quiz omitted; no unfinished controls were added.
