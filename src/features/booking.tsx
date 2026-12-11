@@ -27,6 +27,8 @@ import { PageShell, Card, PrivacyNote, Pill } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { services } from "@/data/services";
 import { MessageComposer } from "@/components/message-composer";
+import { useAuth } from "@/components/auth-context";
+import { createBooking } from "@/lib/portal.functions";
 export const topics = [...services.map((s) => s.title), "موضوع دیگر"];
 const schema = z.object({
   topic: z.string().max(100),
@@ -54,6 +56,10 @@ export function BookingPage({
   const [slots, setSlots] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
+  const { user } = useAuth();
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [warning, setWarning] = useState("");
   useEffect(() => {
     setSlots(nextSlots());
   }, []);
@@ -90,6 +96,28 @@ export function BookingPage({
     setError("");
     setStep((s) => s + 1);
   };
+  const submitRequest = async () => {
+    setSubmitting(true);
+    setError("");
+    setWarning("");
+    try {
+      const result = await createBooking({ data: {
+        serviceSlug: selectedService?.slug ?? "other",
+        topic: draft.topic,
+        grade: draft.grade,
+        slot: when || draft.slot,
+        note: draft.note,
+        name: draft.name,
+        mode: draft.mode,
+      } });
+      setSubmitted(true);
+      setWarning(result.warning);
+    } catch {
+      setError("ثبت درخواست انجام نشد؛ اتصال را بررسی کنید و دوباره تلاش کنید.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
   const titles = [
     "موضوع گفتگو",
     "پایه یا نقش شما",
@@ -100,8 +128,8 @@ export function BookingPage({
   ];
   return (
     <PageShell
-      title="رزرو نوبت بدون ثبت‌نام"
-      subtitle="درخواستتان را آماده کنید؛ زمان نهایی پس از هماهنگی با مشاور تأیید می‌شود."
+      title="رزرو و پیگیری نوبت"
+      subtitle="با حساب کاربری درخواست را ثبت کنید تا وضعیت تأیید، زمان قطعی و لینک جلسه در حساب شما نمایش داده شود."
     >
       <div className="mx-auto max-w-3xl">
         <div className="mb-7 flex items-center gap-2">
@@ -229,7 +257,20 @@ export function BookingPage({
           )}
           {step === 5 && (
             <>
-              <MessageComposer message={message} />
+              {user ? (
+                <div className="mb-7 rounded-3xl border border-primary p-5">
+                  <h3 className="mb-2 text-lg">ثبت درخواست برای بررسی مشاور</h3>
+                  <p className="mb-4 text-sm leading-7 text-muted-foreground">مشخصات پروفایل و این درخواست برای مدیر ارسال می‌شود. نوبت تا زمان تأیید مشاور قطعی نیست.</p>
+                  {!submitted ? (
+                    <Button size="lg" className="w-full" disabled={submitting} onClick={() => void submitRequest()}><Send />{submitting ? "در حال ثبت…" : "ثبت درخواست و ارسال برای مشاور"}</Button>
+                  ) : (
+                    <div role="status" className="rounded-2xl bg-secondary p-4"><p className="font-bold text-primary">درخواست شما با موفقیت ثبت شد.</p>{warning && <p className="mt-2 text-sm leading-7">{warning}</p>}<Button asChild className="mt-4"><Link to="/dashboard">مشاهده وضعیت در حساب من</Link></Button></div>
+                  )}
+                </div>
+              ) : (
+                <div className="mb-7 rounded-3xl border border-primary p-5"><p className="mb-4 text-sm leading-7">برای ثبت درخواست و دیدن تأیید، شمارش معکوس و لینک جلسه، ابتدا وارد حساب شوید.</p><Button asChild><Link to="/auth">ورود یا ثبت‌نام</Link></Button></div>
+              )}
+              <details className="rounded-2xl bg-secondary p-4"><summary className="cursor-pointer text-sm">ارسال دستی پیام بدون حساب</summary><div className="mt-4"><MessageComposer message={message} /></div></details>
               {validSlot && (
                 <Button
                   variant="outline"

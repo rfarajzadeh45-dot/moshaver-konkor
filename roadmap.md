@@ -17,7 +17,7 @@
 - [ ] Add student dashboard with countdown, counselor plan and external meeting link
 - [ ] Add counselor user management and private text/media/voice messaging
 - [ ] Register and verify the Telegram webhook, then test the complete booking flow
-- [ ] Assign the counselor role to the owner's email (blocked: email not yet provided)
+- [ ] Grant admin automatically to the first two registered accounts; later signups are students
 
 ## Deliberate cuts
 - Offline/PWA, XP badges, automatic timetable generation, streak counter, and service-finder quiz omitted; no unfinished controls were added.

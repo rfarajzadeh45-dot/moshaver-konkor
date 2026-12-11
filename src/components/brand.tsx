@@ -39,7 +39,7 @@ export function BrandLogo() {
     </span>
   );
 }
-export function PageShell({ children, title, subtitle }: { children: ReactNode; title?: string; subtitle?: string }) {
+export function PageShell({ children, title, subtitle }: { children: ReactNode; title?: string | undefined; subtitle?: string | undefined }) {
   return (
     <div className="page-shell reveal">
       {title && (

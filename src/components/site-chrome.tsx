@@ -10,7 +10,12 @@ import {
   Search,
   ChevronDown,
   BookOpen,
+  UserRound,
+  LogOut,
 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/components/auth-context";
 import { siteConfig } from "@/config/siteConfig";
 import { services } from "@/data/services";
 import { techniques } from "@/data/resources";
@@ -94,6 +99,28 @@ function AllPages({ close }: { close: () => void }) {
     </div>
   );
 }
+function AccountControls() {
+  const { user, ready } = useAuth();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  if (!ready) return null;
+  if (!user) {
+    return <Button asChild variant="ghost" className="h-11 w-11 px-0 sm:w-auto sm:px-5" title="ورود"><Link to="/auth"><UserRound /><span className="hidden sm:inline">ورود</span></Link></Button>;
+  }
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    await navigate({ to: "/auth", replace: true });
+  }
+  return (
+    <div className="flex items-center gap-1">
+      <Button asChild variant="ghost" title="حساب من"><Link to="/dashboard"><UserRound /><span className="hidden xl:inline">حساب من</span></Link></Button>
+      <Button variant="ghost" size="icon" aria-label="خروج از حساب" title="خروج از حساب" onClick={() => void signOut()}><LogOut /></Button>
+    </div>
+  );
+}
+
 export function SiteHeader() {
   const [theme, setTheme] = useLocalState<"dark" | "paper">(
     "theme",
@@ -181,6 +208,7 @@ export function SiteHeader() {
             <Button
               variant="ghost"
               size="icon"
+              className="hidden sm:inline-flex"
               aria-label="جستجو"
               title="جستجو"
               onClick={() => {
@@ -190,6 +218,7 @@ export function SiteHeader() {
             >
               <Search />
             </Button>
+            <AccountControls />
             <Button asChild className="ms-2 hidden sm:inline-flex">
               <Link to="/book">رزرو نوبت</Link>
             </Button>
@@ -330,7 +359,7 @@ export function SiteFooter() {
         </FrameSection>
       </div>
       <p className="mt-10 text-center text-[10px] text-muted-foreground">
-        بدون ثبت‌نام، بدون ردیابی؛ همراهی با احترام به حریم خصوصی شما.
+        ابزارهای مطالعه بدون ثبت‌نام؛ حساب و گفتگوها خصوصی؛ بدون ردیابی تبلیغاتی.
       </p>
     </footer>
   );

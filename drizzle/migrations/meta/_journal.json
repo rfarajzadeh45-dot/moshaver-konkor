@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797005466995,
+      "tag": "0000_create_student_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797005479472,
+      "tag": "0001_secure_message_attachments",
+      "breakpoints": true
+    }
+  ]
 }

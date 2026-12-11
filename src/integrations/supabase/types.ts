@@ -14,16 +14,215 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      app_settings: {
+        Row: {
+          key: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          value?: string
+        }
+        Update: {
+          key?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      appointments: {
+        Row: {
+          created_at: string
+          duration_minutes: number
+          grade: string
+          id: string
+          meeting_url: string | null
+          mode: string
+          note: string
+          requested_slot: string
+          scheduled_at: string | null
+          service_slug: string
+          status: Database["public"]["Enums"]["appointment_status"]
+          student_id: string
+          telegram_chat_id: number | null
+          telegram_message_id: number | null
+          topic: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          duration_minutes?: number
+          grade?: string
+          id?: string
+          meeting_url?: string | null
+          mode?: string
+          note?: string
+          requested_slot: string
+          scheduled_at?: string | null
+          service_slug: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          student_id: string
+          telegram_chat_id?: number | null
+          telegram_message_id?: number | null
+          topic: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          duration_minutes?: number
+          grade?: string
+          id?: string
+          meeting_url?: string | null
+          mode?: string
+          note?: string
+          requested_slot?: string
+          scheduled_at?: string | null
+          service_slug?: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          student_id?: string
+          telegram_chat_id?: number | null
+          telegram_message_id?: number | null
+          topic?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          attachment_name: string | null
+          attachment_path: string | null
+          body: string
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["message_kind"]
+          sender_id: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attachment_name?: string | null
+          attachment_path?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["message_kind"]
+          sender_id: string
+          student_id: string
+        }
+        Update: {
+          attachment_name?: string | null
+          attachment_path?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["message_kind"]
+          sender_id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          counselor_plan: string
+          created_at: string
+          email: string
+          full_name: string
+          goal: string
+          grade: string
+          id: string
+          phone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          counselor_plan?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          goal?: string
+          grade?: string
+          id: string
+          phone?: string
+          updated_at?: string
+        }
+        Update: {
+          counselor_plan?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          goal?: string
+          grade?: string
+          id?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "student"
+      appointment_status:
+        | "pending"
+        | "awaiting_time"
+        | "approved"
+        | "rejected"
+        | "cancelled"
+      message_kind: "text" | "image" | "video" | "audio" | "file"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +349,16 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "student"],
+      appointment_status: [
+        "pending",
+        "awaiting_time",
+        "approved",
+        "rejected",
+        "cancelled",
+      ],
+      message_kind: ["text", "image", "video", "audio", "file"],
+    },
   },
 } as const
