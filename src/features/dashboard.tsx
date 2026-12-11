@@ -76,7 +76,6 @@ export function DashboardPage() {
       setAppointments(data.appointments);
       setUserId(data.userId);
       setIsAdmin(data.isAdmin);
-      setForm({ full_name: data.profile.full_name, phone: data.profile.phone, grade: data.profile.grade, goal: data.profile.goal });
       setError("");
     } catch {
       setError("اطلاعات حساب بارگذاری نشد؛ اتصال را بررسی و دوباره تلاش کنید.");
@@ -84,6 +83,10 @@ export function DashboardPage() {
   }, []);
 
   useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    if (!profile) return;
+    setForm({ full_name: profile.full_name, phone: profile.phone, grade: profile.grade, goal: profile.goal });
+  }, [profile?.id]); // Only initialize when the account changes; refresh must not overwrite typing.
   useEffect(() => {
     const timer = window.setInterval(() => { setNow(new Date()); void load(); }, 30000);
     return () => window.clearInterval(timer);

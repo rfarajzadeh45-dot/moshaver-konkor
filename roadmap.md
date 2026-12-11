@@ -16,7 +16,8 @@
 - [x] Add authenticated booking with Telegram approval/rejection and scheduled time
 - [x] Add student dashboard with countdown, counselor plan and external meeting link
 - [x] Add counselor user management and private text/media messaging; voice recording UI included but microphone capture not browser-tested
-- [ ] Register and verify the Telegram webhook; end-to-end bot approval waits for the counselor to connect their Telegram chat
+- [x] Register the Telegram webhook on the published site and verify Telegram accepted it
+- [ ] Complete the live bot approval flow after the counselor sends the one-time connection code from the admin panel
 - [x] Grant admin automatically to the first two registered accounts; later signups are students (verified with three temporary users, then cleaned up)
 
 ## Deliberate cuts
