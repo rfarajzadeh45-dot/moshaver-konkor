@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   GraduationCap,
@@ -11,8 +11,6 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { services, type Service } from "@/data/services";
-import { Button } from "@/components/ui/button";
-import { storage } from "@/lib/storage";
 import { siteConfig } from "@/config/siteConfig";
 export const serviceIcons = {
   GraduationCap,
@@ -27,9 +25,8 @@ export function ServiceIcon({ service, className = "" }: { service: Service; cla
   const Icon = serviceIcons[service.icon as keyof typeof serviceIcons] ?? Compass;
   return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }
-export function ServiceSelector({ exclude }: { exclude?: string }) {
+export function ServiceSelector({ exclude }: { exclude?: string | undefined }) {
   const shown = services.filter((s) => s.slug !== exclude);
-  const [last, setLast] = useState<Service | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const cards = gridRef.current?.querySelectorAll(".service-card") ?? [];
@@ -44,17 +41,8 @@ export function ServiceSelector({ exclude }: { exclude?: string }) {
     cards.forEach((c) => io.observe(c));
     return () => io.disconnect();
   }, []);
-  useEffect(() => {
-    const slug = storage.read("last-service", "", (v) => typeof v === "string");
-    setLast(services.find((s) => s.slug === slug) ?? null);
-  }, []);
   return (
     <section id="service-selector" className="scroll-mt-28 py-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-black"></h2>
-        </div>
-        <p className="mt-3 text-sm leading-7 text-muted-foreground">خدمات آکادمی</p>
-      </div>
       <div className="service-grid" ref={gridRef}>
         {shown.map((s, i) => (
           <Link
