@@ -31,9 +31,9 @@ export function BrandLogo() {
   return (
     <span className="inline-flex items-center gap-2">
       <BrandMark className="brand-mark-accent h-7 text-primary" />
-      <span className="text-xl font-black leading-tight">
+      <span className="whitespace-nowrap text-[clamp(9px,2.8vw,13px)] font-black leading-tight">
         مجتبی حسینیان
-        <span className="block whitespace-nowrap text-[11px] font-bold sm:text-[13px]">مشاوری به معنای واقعی</span>
+        <span className="font-bold"> مشاوری به معنای واقعی</span>
         <span className="block text-[10px] font-medium text-muted-foreground"> mojtaba hosseiniyan</span>
       </span>
     </span>
