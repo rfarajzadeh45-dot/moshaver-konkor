@@ -74,6 +74,9 @@ export function HomePage() {
                 <Button asChild size="lg">
                   <Link to="/book">رزرو نوبت</Link>
                 </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/guide">کدام خدمت مناسب من است؟</Link>
+                </Button>
               </div>
             </div>
             <div className="hero-badge pb-10">

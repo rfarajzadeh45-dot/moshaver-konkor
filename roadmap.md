@@ -8,6 +8,10 @@
 - [x] Add complete per-service tools where capacity permits
 - [x] Wide landscape banner at the top of home, paired with its own service option
 - [x] Full-bleed glass service tiles with overlay view button and arrow
+- [x] Add About, Gallery and Courses pages and simplify the main navigation
+- [x] Add AI Gateway service guide with validated input and local fallback
+- [x] Verify new routes and the complete recommendation flow in the browser
+- [ ] Add the user's new gallery photos after they are uploaded (blocked: photos not yet provided)
 
 ## Deliberate cuts
 - Offline/PWA, XP badges, automatic timetable generation, streak counter, and service-finder quiz omitted; no unfinished controls were added.

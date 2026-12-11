@@ -43,6 +43,13 @@ export const siteConfig = {
   // Put the file inside public/brand/ and write its path here, e.g. "brand/counselor.png".
   // Leave "" to show the plain silhouette instead. Publish only with the counselor's consent.
   counselorPhoto: "brand/counselor.png",
+  about: {
+    subtitle: "همراهی دانش‌آموزان و والدین، از شناخت شرایط تا ساختن قدم‌های بعدی.",
+    paragraphs: [
+      "در آکادمی تحصیلی مجتبی حسینیان، مشاوره با شنیدن شرایط واقعی دانش‌آموز و خانواده آغاز می‌شود. هدف، روشن‌تر کردن مسیر و تبدیل آن به تمرین‌ها و تصمیم‌های قابل اجراست.",
+      "خدمات شامل مشاوره تحصیلی، روش‌های مطالعه، هدایت تحصیلی و انتخاب رشته، استعدادیابی، آموزش والدین، دوره‌های رشد و کوچینگ کسب‌وکار است. نتیجه مشخص یا قبولی تضمین نمی‌شود؛ مسیر با همراهی و بازبینی پیش می‌رود.",
+    ],
+  },
   // Which service the wide top banner stands for. Its option is shown together with
   // the banner at the top of the home page and hidden from the services grid below.
   // Write "" to keep every service in the grid and show no banner.
@@ -65,6 +72,9 @@ export const siteConfig = {
       { src: "brand/posts/talent.webp", alt: "واقعیت‌های استعدادیابی" },
       { src: "brand/posts/parents.webp", alt: "والدین فرهیخته، نوجوان موفق" },
     ],
+    // Gallery files stay local. Add the user's new images here; every image opens uncropped.
+    // Example: { src: "brand/gallery/photo-1.webp", alt: "توضیح تصویر" }
+    gallery: [] as { src: string; alt: string }[],
   },
   channels: { eitaa: "", bale: "", telegram: "" }, // Plain profile links only.
   officeHours: [] as OfficeHour[], // TODO: replace with confirmed hours. No hours are assumed.
@@ -100,7 +110,7 @@ export const siteConfig = {
     { name: "اورژانس پزشکی", phone: "115" },
   ],
   privacy:
-    "یادداشت‌ها، برنامه و پاسخ‌های شما فقط در همین مرورگر ذخیره می‌شوند. هیچ داده‌ای از این سایت به سرور ارسال نمی‌شود. پیام رزرو و کد همراه فقط با انتخاب شما به اشتراک گذاشته می‌شوند. رازداری گفتگو با مشاور تابع قوانین مدرسه است؛ در موارد خطر برای خود یا دیگران، ممکن است کمک یک فرد مسئول لازم باشد.", // Review with the school's counselor.
+    "یادداشت‌ها، برنامه و پاسخ‌های پرسش‌نامه فقط در همین مرورگر ذخیره می‌شوند. پیام رزرو و کد همراه فقط با انتخاب شما به اشتراک گذاشته می‌شوند. در راهنمای هوشمند انتخاب خدمت، فقط متن شرایط تحصیلی و هدف شما برای تولید پیشنهاد ارسال می‌شود؛ نام و راه تماس ننویسید. این فرم در مرورگر یا پایگاه داده ذخیره نمی‌شود. رازداری گفتگو با مشاور تابع قوانین مدرسه است؛ در موارد خطر برای خود یا دیگران، ممکن است کمک یک فرد مسئول لازم باشد.", // Review with the school's counselor.
   faq: [
     {
       q: "برای رزرو نوبت به ثبت‌نام نیاز دارم؟",

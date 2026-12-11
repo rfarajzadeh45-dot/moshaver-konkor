@@ -860,3 +860,85 @@ body:has(.service-mobile-cta) footer {
   .site-banner-arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .site-banner { transform: none !important; } }
+
+/* ============ About, local gallery and service guide ============ */
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 28px;
+  align-items: center;
+}
+.about-portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.gallery-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--card) 72%, var(--background));
+  cursor: zoom-in;
+  transition: transform .3s ease, border-color .3s ease;
+}
+.gallery-item:hover, .gallery-item:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+.gallery-item > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gallery-expand {
+  position: absolute;
+  inset-inline-end: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 78%, transparent);
+  color: var(--foreground);
+  backdrop-filter: blur(8px);
+}
+.gallery-expand svg { width: 17px; height: 17px; }
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, .55fr);
+  gap: 24px;
+  align-items: start;
+}
+.guide-note {
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  padding: 28px;
+  background: color-mix(in oklab, var(--card) 65%, transparent);
+}
+@media (max-width: 800px) {
+  .about-hero, .guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .about-portrait { max-width: 260px; margin-inline: auto; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gallery-item { border-radius: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item { transition: none; }
+  .gallery-item:hover, .gallery-item:focus-visible { transform: none; }
+}

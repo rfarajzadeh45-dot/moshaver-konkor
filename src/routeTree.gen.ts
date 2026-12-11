@@ -10,10 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as CalmRouteImport } from './routes/calm'
 import { Route as CompassRouteImport } from './routes/compass'
 import { Route as CounselorViewRouteImport } from './routes/counselor-view'
+import { Route as CoursesRouteImport } from './routes/courses'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as GuideRouteImport } from './routes/guide'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as MajorsRouteImport } from './routes/majors'
@@ -34,6 +38,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BookRoute = BookRouteImport.update({
   id: '/book',
   path: '/book',
@@ -52,6 +61,21 @@ const CompassRoute = CompassRouteImport.update({
 const CounselorViewRoute = CounselorViewRouteImport.update({
   id: '/counselor-view',
   path: '/counselor-view',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesRoute = CoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideRoute = GuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HelpRoute = HelpRouteImport.update({
@@ -127,10 +151,14 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book': typeof BookRoute
   '/calm': typeof CalmRoute
   '/compass': typeof CompassRoute
   '/counselor-view': typeof CounselorViewRoute
+  '/courses': typeof CoursesRoute
+  '/gallery': typeof GalleryRoute
+  '/guide': typeof GuideRoute
   '/help': typeof HelpRoute
   '/library': typeof LibraryRoute
   '/majors': typeof MajorsRoute
@@ -148,10 +176,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book': typeof BookRoute
   '/calm': typeof CalmRoute
   '/compass': typeof CompassRoute
   '/counselor-view': typeof CounselorViewRoute
+  '/courses': typeof CoursesRoute
+  '/gallery': typeof GalleryRoute
+  '/guide': typeof GuideRoute
   '/help': typeof HelpRoute
   '/library': typeof LibraryRoute
   '/majors': typeof MajorsRoute
@@ -170,10 +202,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book': typeof BookRoute
   '/calm': typeof CalmRoute
   '/compass': typeof CompassRoute
   '/counselor-view': typeof CounselorViewRoute
+  '/courses': typeof CoursesRoute
+  '/gallery': typeof GalleryRoute
+  '/guide': typeof GuideRoute
   '/help': typeof HelpRoute
   '/library': typeof LibraryRoute
   '/majors': typeof MajorsRoute
@@ -193,10 +229,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/book'
     | '/calm'
     | '/compass'
     | '/counselor-view'
+    | '/courses'
+    | '/gallery'
+    | '/guide'
     | '/help'
     | '/library'
     | '/majors'
@@ -214,10 +254,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/book'
     | '/calm'
     | '/compass'
     | '/counselor-view'
+    | '/courses'
+    | '/gallery'
+    | '/guide'
     | '/help'
     | '/library'
     | '/majors'
@@ -235,10 +279,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/book'
     | '/calm'
     | '/compass'
     | '/counselor-view'
+    | '/courses'
+    | '/gallery'
+    | '/guide'
     | '/help'
     | '/library'
     | '/majors'
@@ -257,10 +305,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BookRoute: typeof BookRoute
   CalmRoute: typeof CalmRoute
   CompassRoute: typeof CompassRoute
   CounselorViewRoute: typeof CounselorViewRoute
+  CoursesRoute: typeof CoursesRoute
+  GalleryRoute: typeof GalleryRoute
+  GuideRoute: typeof GuideRoute
   HelpRoute: typeof HelpRoute
   LibraryRoute: typeof LibraryRoute
   MajorsRoute: typeof MajorsRoute
@@ -284,6 +336,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book': {
@@ -312,6 +371,27 @@ declare module '@tanstack/react-router' {
       path: '/counselor-view'
       fullPath: '/counselor-view'
       preLoaderRoute: typeof CounselorViewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses': {
+      id: '/courses'
+      path: '/courses'
+      fullPath: '/courses'
+      preLoaderRoute: typeof CoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/help': {
@@ -417,10 +497,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BookRoute: BookRoute,
   CalmRoute: CalmRoute,
   CompassRoute: CompassRoute,
   CounselorViewRoute: CounselorViewRoute,
+  CoursesRoute: CoursesRoute,
+  GalleryRoute: GalleryRoute,
+  GuideRoute: GuideRoute,
   HelpRoute: HelpRoute,
   LibraryRoute: LibraryRoute,
   MajorsRoute: MajorsRoute,

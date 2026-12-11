@@ -10,9 +10,6 @@ import {
   Search,
   ChevronDown,
   BookOpen,
-  Heart,
-  Calculator,
-  Sprout,
 } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { services } from "@/data/services";
@@ -44,10 +41,13 @@ import { DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useLocalState } from "@/lib/storage";
 export const pages = [
   { to: "/", title: "خانه" },
+  { to: "/about", title: "درباره ما" },
+  { to: "/gallery", title: "گالری تصویر" },
+  { to: "/courses", title: "دوره‌ها" },
+  { to: "/guide", title: "راهنمای انتخاب خدمت" },
   { to: "/book", title: "رزرو نوبت" },
   { to: "/compass", title: "قطب‌نمای تحصیلی" },
   { to: "/planner", title: "برنامه‌ریز" },
-  { to: "/tools", title: "جعبه‌ابزار" },
   { to: "/majors", title: "رشته‌ها و مسیرها" },
   { to: "/calm", title: "فضای آرام" },
   { to: "/parents", title: "راهنمای والدین" },
@@ -156,28 +156,17 @@ export function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
             <Button asChild variant="ghost">
-              <Link to="/stories">روایت‌ها</Link>
+              <Link to="/courses">دوره‌ها</Link>
             </Button>
-            <DropdownMenu dir="rtl">
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost">
-                  ابزارها
-                  <ChevronDown />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="rounded-2xl p-2">
-                {pages
-                  .slice(2, 14)
-                  .filter((p) => p.to !== "/stories")
-                  .map((p) => (
-                    <DropdownMenuItem asChild key={p.to}>
-                      <Link to={p.to} className="min-h-11">
-                        {p.title}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button asChild variant="ghost">
+              <Link to="/gallery">گالری تصویر</Link>
+            </Button>
+            <Button asChild variant="ghost">
+              <Link to="/about">درباره ما</Link>
+            </Button>
+            <Button asChild variant="ghost">
+              <Link to="/guide">راهنمای انتخاب</Link>
+            </Button>
           </nav>
           <div className="flex items-center gap-1">
             <Button

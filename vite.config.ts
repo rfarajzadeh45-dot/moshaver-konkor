@@ -17,6 +17,10 @@ export default defineConfig({
     pages: [
       ...[
         "/",
+        "/about",
+        "/gallery",
+        "/courses",
+        "/guide",
         "/book",
         "/compass",
         "/counselor-view",

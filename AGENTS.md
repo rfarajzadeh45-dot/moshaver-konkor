@@ -41,6 +41,6 @@ use the editor.
 - Keep a single main in the root shell and use existing accessible controls with named icon buttons.
 - Service requests use the shared MessageComposer and remain explicitly unconfirmed until the counselor replies.
 - Canvas story exports are generated locally from semantic brand tokens and bundled fonts; revoke uploaded object URLs after use.
-- Do not introduce application tracking, backend calls or external asset loads; external services are plain user-activated links only.
+- Do not introduce application tracking or external asset loads. The only backend exception is the user-requested service guide: keep its AI Gateway call inside a validated server function, collect no identity/contact fields, persist nothing, and return the local recommender when the gateway fails; all other external services remain plain user-activated links.
 - UI is Persian, RTL (`dir="rtl"` on <html>).
 - Site images live as local optimized files in public/brand/ and are mapped to named slots in siteConfig.images (rendered via SiteImage, hidden when empty) — no CDN asset pointers, because the site is self-hosted in Tehran.
