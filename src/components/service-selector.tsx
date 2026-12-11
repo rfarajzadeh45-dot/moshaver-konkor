@@ -27,7 +27,8 @@ export function ServiceIcon({ service, className = "" }: { service: Service; cla
   const Icon = serviceIcons[service.icon as keyof typeof serviceIcons] ?? Compass;
   return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }
-export function ServiceSelector() {
+export function ServiceSelector({ exclude }: { exclude?: string | undefined }) {
+  const shown = services.filter((s) => s.slug !== exclude);
   const [last, setLast] = useState<Service | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -64,7 +65,7 @@ export function ServiceSelector() {
         <p className="mt-3 text-sm leading-7 text-muted-foreground">خدمات آکادمی</p>
       </div>
       <div className="service-grid" ref={gridRef}>
-        {services.map((s, i) => (
+        {shown.map((s, i) => (
           <Link
             key={s.slug}
             to="/services/$slug"
@@ -78,23 +79,23 @@ export function ServiceSelector() {
             </span>
             {siteConfig.images.services[s.slug] ? (
               <div className="service-media">
-                <span
-                  className="service-media-blur"
-                  aria-hidden="true"
-                  style={{ backgroundImage: `url(${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]})` }}
+                <img
+                  src={`${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]}`}
+                  alt={s.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="service-card-img"
                 />
-              <img
-                src={`${import.meta.env.BASE_URL}${siteConfig.images.services[s.slug]}`}
-                alt={s.title}
-                loading="lazy"
-                decoding="async"
-                className="service-card-img"
-              />
               </div>
             ) : (
               <div className="service-card-copy">
                 <h3>{s.title}</h3>
                 <p>{s.tagline}</p>
+                <ul className="service-card-points">
+                  {s.outcomes.slice(0, 5).map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
                 {s.modes && (
                   <div className="mt-3 flex gap-2">
                     {s.modes.map((m) => (

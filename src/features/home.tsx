@@ -1,12 +1,57 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 import { PageShell, FrameSection, DoodleBackground, IdCard } from "@/components/brand";
 import { Button } from "@/components/ui/button";
+import { ServiceSelector, ServiceIcon } from "@/components/service-selector";
+import { services } from "@/data/services";
 import { siteConfig } from "@/config/siteConfig";
-import { ServiceSelector } from "@/components/service-selector";
+
 export function HomePage() {
+  const banner = siteConfig.images.banner;
+  const bannerService = services.find((s) => s.slug === siteConfig.bannerService) ?? null;
+  const showBanner = Boolean(banner && bannerService);
+
   return (
     <PageShell>
-      <ServiceSelector />
+      {showBanner && banner && bannerService && (
+        <section className="site-banner-wrap">
+          <Link
+            to="/services/$slug"
+            params={{ slug: bannerService.slug }}
+            aria-label={bannerService.title}
+            className="site-banner"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}${banner}`}
+              alt={bannerService.title}
+              width={1600}
+              height={401}
+              className="site-banner-img"
+            />
+            <div className="site-banner-bar">
+              <span className="site-banner-icon">
+                <ServiceIcon service={bannerService} className="size-5" />
+              </span>
+              <div className="site-banner-copy">
+                <h2>{bannerService.title}</h2>
+                <p>{bannerService.tagline}</p>
+              </div>
+              {bannerService.modes && (
+                <div className="site-banner-modes">
+                  {bannerService.modes.map((m) => (
+                    <span key={m}>{m}</span>
+                  ))}
+                </div>
+              )}
+              <span className="service-view">مشاهده</span>
+              <ArrowLeft className="site-banner-arrow size-5" />
+            </div>
+          </Link>
+        </section>
+      )}
+
+      <ServiceSelector exclude={showBanner ? bannerService?.slug : undefined} />
+
       <div
         className="hero hero-photo-bg relative mt-4"
         style={

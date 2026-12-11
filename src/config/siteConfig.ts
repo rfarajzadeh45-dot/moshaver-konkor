@@ -43,14 +43,19 @@ export const siteConfig = {
   // Put the file inside public/brand/ and write its path here, e.g. "brand/counselor.png".
   // Leave "" to show the plain silhouette instead. Publish only with the counselor's consent.
   counselorPhoto: "brand/counselor.png",
+  // Which service the wide top banner stands for. Its option is shown together with
+  // the banner at the top of the home page and hidden from the services grid below.
+  // Write "" to keep every service in the grid and show no banner.
+  bannerService: "academic-counseling",
   // IMAGE SLOTS: put files in public/brand/ and write the path in the matching slot.
   // Empty slots are simply hidden. heroBackground = wide background behind the home intro.
+  // banner = wide landscape image at the very top of the home page.
   // services = one poster per service page (key = service slug). instagramPosts = home gallery.
   images: {
     heroBackground: "brand/hero-bg.svg",
+    banner: "brand/banner.jpg",
     about: "", // TODO: a calm professional portrait for an "about" section, when available.
     services: {
-      "academic-counseling": "brand/banner.jpg",
       "talent-discovery": "brand/posts/talent.webp",
       parents: "brand/posts/parents.webp",
     } as Record<string, string>,
