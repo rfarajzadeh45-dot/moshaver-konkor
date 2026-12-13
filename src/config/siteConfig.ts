@@ -54,7 +54,7 @@ export const siteConfig = {
   // the banner at the top of the home page and hidden from the services grid below.
   // Write "" to keep every service in the grid and show no banner.
   bannerService: "academic-counseling",
-  // Order of the service cards, read from the top-left. Unlisted services go last.
+  // Order of the service cards, read from the top-left. Only listed services appear on the home grid.
   serviceOrder: ["talent-discovery", "academic-counseling", "academic-guidance", "business-coaching", "study-methods", "parents"],
   // IMAGE SLOTS: put files in public/brand/ and write the path in the matching slot.
   // Empty slots are simply hidden. heroBackground = wide background behind the home intro.
