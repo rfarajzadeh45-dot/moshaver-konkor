@@ -211,10 +211,6 @@
   height: 1.05rem;
   width: auto;
 }
-.site-banner-icon .brand-mark {
-  height: 0.68rem;
-  width: auto;
-}
 /* The accent mark needs the deep brand tone on the light paper theme. */
 :root[data-theme="paper"] .brand-mark-accent {
   background-color: var(--brand-green);
@@ -867,19 +863,21 @@ body:has(.service-mobile-cta) footer {
 }
 @media (prefers-reduced-motion: reduce) { .service-card { opacity: 1 !important; transform: none !important; } }
 
-/* ============ Top banner + the service option it stands for ============ */
+/* ============ Top banner: full-bleed glass tile ============ */
 .site-banner-wrap { padding-top: 4px; margin-bottom: 8px; }
 .site-banner {
+  position: relative;
   display: block;
   overflow: hidden;
-  border: 1.5px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);
   border-radius: 2rem;
-  background: linear-gradient(160deg, color-mix(in oklab, var(--foreground) 8%, transparent), transparent 42%), var(--card);
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 20%, transparent), 0 22px 50px -28px var(--overlay);
+  background: var(--background);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 22%, transparent), 0 22px 50px -28px var(--overlay);
   transition: border-color .35s, box-shadow .35s, transform .35s;
 }
 .site-banner:hover, .site-banner:focus-visible {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: color-mix(in oklab, var(--foreground) 42%, transparent);
   box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 30%, transparent), 0 30px 60px -30px var(--overlay);
 }
@@ -887,47 +885,39 @@ body:has(.service-mobile-cta) footer {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1920 / 550;
+  aspect-ratio: 1920 / 818;
   object-fit: cover;
+  object-position: center;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
 }
-.site-banner-bar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  border-top: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+.site-banner:hover .site-banner-img { transform: scale(1.02); }
+/* the only control on the tile: a glass pill in the bottom corner */
+.site-banner-view {
+  position: absolute; z-index: 2; bottom: 16px; inset-inline-end: 16px;
+  display: inline-flex; align-items: center;
+  min-height: 40px; padding: 8px 20px;
+  font-size: 13px;
+  border-color: color-mix(in oklab, var(--foreground) 45%, transparent);
+  background: color-mix(in oklab, var(--background) 42%, transparent);
+  backdrop-filter: blur(12px) saturate(150%);
 }
-.site-banner-icon {
-  display: grid; place-items: center; flex: none;
-  width: 44px; height: 44px;
-  border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent);
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--background) 55%, transparent);
+.site-banner:hover .site-banner-view, .site-banner:focus-visible .site-banner-view {
+  border-color: var(--foreground);
   color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 18%, transparent);
 }
-.site-banner-copy { flex: 1; min-width: 0; }
-.site-banner-copy h2 { font-size: 1.05rem; font-weight: 900; line-height: 1.75; text-wrap: balance; }
-.site-banner-copy p { margin-top: 2px; font-size: .78rem; line-height: 1.85; color: var(--muted-foreground); }
-.site-banner-modes { display: flex; gap: 8px; flex: none; }
-.site-banner-modes span {
-  border: 1px solid color-mix(in oklab, var(--foreground) 35%, transparent);
-  border-radius: 999px; padding: 4px 12px; font-size: 10px; font-weight: 700; white-space: nowrap;
-}
-.site-banner .service-view { border-color: color-mix(in oklab, var(--foreground) 45%, transparent); background: color-mix(in oklab, var(--foreground) 8%, transparent); transition: background .3s, border-color .3s, color .3s; }
-.site-banner-arrow { flex: none; transition: transform .3s; }
-.site-banner:hover .service-view, .site-banner:focus-visible .service-view { border-color: var(--foreground); color: var(--foreground); background: color-mix(in oklab, var(--foreground) 16%, transparent); }
-.site-banner:hover .site-banner-arrow, .site-banner:focus-visible .site-banner-arrow { transform: translateX(-4px); }
 @media (max-width: 759px) {
   .site-banner { border-radius: 1.4rem; }
-  /* Keep the whole wide banner visible on phones: no side cropping. */
-  .site-banner-img { aspect-ratio: 1920 / 550; object-fit: cover; object-position: center; }
-  .site-banner-bar { gap: 10px; padding: 12px 14px; }
-  .site-banner-copy p, .site-banner-modes { display: none; }
-  .site-banner-icon { width: 36px; height: 36px; }
-  .site-banner-copy h2 { font-size: .92rem; }
-  .site-banner-arrow { display: none; }
+  /* the poster is packed on phones: the pill sits in the empty top corner, never over the art */
+  .site-banner-view {
+    top: 8px; bottom: auto; inset-inline-end: 8px;
+    min-height: 26px; padding: 4px 10px; font-size: 10px;
+  }
 }
-@media (prefers-reduced-motion: reduce) { .site-banner { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-banner { transform: none !important; }
+  .site-banner-img { transform: none !important; }
+}
 
 /* ============ About, local gallery and service guide ============ */
 .about-hero {
