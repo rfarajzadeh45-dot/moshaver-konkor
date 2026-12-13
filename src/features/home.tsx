@@ -50,7 +50,7 @@ export function HomePage() {
         </section>
       )}
 
-      <ServiceSelector exclude={showBanner ? bannerService?.slug : undefined} />
+      <ServiceSelector />
 
       <div
         className="hero hero-photo-bg relative mt-4"

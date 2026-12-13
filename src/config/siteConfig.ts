@@ -54,6 +54,8 @@ export const siteConfig = {
   // the banner at the top of the home page and hidden from the services grid below.
   // Write "" to keep every service in the grid and show no banner.
   bannerService: "academic-counseling",
+  // Order of the service cards, read from the top-left. Unlisted services go last.
+  serviceOrder: ["talent-discovery", "academic-counseling", "academic-guidance", "business-coaching", "study-methods", "parents"],
   // IMAGE SLOTS: put files in public/brand/ and write the path in the matching slot.
   // Empty slots are simply hidden. heroBackground = wide background behind the home intro.
   // banner = wide landscape image at the very top of the home page.
@@ -64,6 +66,7 @@ export const siteConfig = {
     about: "brand/about.webp", // Portrait shown on the "درباره ما" page.
     services: {
       "talent-discovery": "brand/posts/talent.webp",
+      "academic-counseling": "brand/posts/academic-counseling.webp",
       parents: "brand/posts/parents.webp",
       "study-methods": "brand/posts/study-methods.webp",
       "academic-guidance": "brand/posts/academic-guidance.webp",
@@ -84,6 +87,7 @@ export const siteConfig = {
       { src: "brand/posts/parents.webp", alt: "والدگری حرفه‌ای" },
       { src: "brand/posts/business-coaching.webp", alt: "مشاوره کسب و کار" },
       { src: "brand/posts/talent.webp", alt: "واقعیت‌های استعدادیابی" },
+      { src: "brand/posts/academic-counseling.webp", alt: "مشاوره تحصیلی از نهم تا کنکور" },
       { src: "brand/posts/department.webp", alt: "دپارتمان تحصیلی مجتبی حسینیان" },
       { src: "brand/posts/why-us.webp", alt: "چرا حرفه‌ای‌ها مجتبی حسینیان را انتخاب می‌کنند" },
       { src: "brand/banner.jpg", alt: "مشاوره به سبک مجتبی حسینیان" },

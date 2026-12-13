@@ -28,7 +28,9 @@ export function ServiceIcon({ service, className = "" }: { service: Service; cla
   return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }
 export function ServiceSelector({ exclude }: { exclude?: string | undefined }) {
-  const shown = services.filter((s) => s.slug !== exclude);
+  const order = siteConfig.serviceOrder;
+  const rank = (slug: string) => (order.indexOf(slug) + order.length + 1) % (order.length + 1);
+  const shown = services.filter((s) => s.slug !== exclude).sort((a, b) => rank(a.slug) - rank(b.slug));
   const gridRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const cards = gridRef.current?.querySelectorAll(".service-card") ?? [];

@@ -755,7 +755,7 @@ body:has(.service-mobile-cta) footer {
 .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .service-card, .service-card.service-has-img {
   position: relative;
-  aspect-ratio: 5 / 8; min-height: 0; padding: 0; overflow: hidden;
+  aspect-ratio: 9 / 16; min-height: 0; padding: 0; overflow: hidden;
   grid-column: auto; display: flex; flex-direction: column;
   border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
   border-radius: 1.5rem;
@@ -776,11 +776,11 @@ body:has(.service-mobile-cta) footer {
 .service-card-img, .service-card.service-has-img .service-card-img {
   position: absolute; inset: 0; width: 100%; height: 100%; max-height: none;
   object-fit: cover; object-position: center;
-  transform: scale(1.11);
+  transform: none;
   border: 0; border-radius: 0; background: transparent;
   transition: transform .7s cubic-bezier(.2,.7,.2,1);
 }
-.service-card:hover .service-card-img { transform: scale(1.15); }
+.service-card:hover .service-card-img { transform: scale(1.02); }
 /* soft fade under the controls so they stay readable over the image */
 .service-card.service-has-img::after {
   content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 30%; z-index: 1;
@@ -846,7 +846,7 @@ body:has(.service-mobile-cta) footer {
 .service-card:hover .service-card-foot svg { transform: translateX(-4px); background: color-mix(in oklab, var(--foreground) 18%, transparent); }
 @media (max-width: 599px) {
   .service-grid { gap: 10px; }
-  .service-card, .service-card.service-has-img { aspect-ratio: 5 / 8; border-radius: 1.1rem; }
+  .service-card, .service-card.service-has-img { aspect-ratio: 9 / 16; border-radius: 1.1rem; }
   .service-card-copy { padding: 48px 12px 54px; gap: 6px; }
   .service-card-points { gap: 4px; }
   .service-card-points li { font-size: .62rem; line-height: 1.55; padding-inline-start: 12px; }
@@ -887,7 +887,7 @@ body:has(.service-mobile-cta) footer {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1600 / 401;
+  aspect-ratio: 1920 / 550;
   object-fit: cover;
 }
 .site-banner-bar {
@@ -920,7 +920,7 @@ body:has(.service-mobile-cta) footer {
 @media (max-width: 759px) {
   .site-banner { border-radius: 1.4rem; }
   /* Keep the whole wide banner visible on phones: no side cropping. */
-  .site-banner-img { aspect-ratio: 1600 / 401; object-fit: cover; object-position: center; }
+  .site-banner-img { aspect-ratio: 1920 / 550; object-fit: cover; object-position: center; }
   .site-banner-bar { gap: 10px; padding: 12px 14px; }
   .site-banner-copy p, .site-banner-modes { display: none; }
   .site-banner-icon { width: 36px; height: 36px; }
@@ -1010,3 +1010,7 @@ body:has(.service-mobile-cta) footer {
   .gallery-item { transition: none; }
   .gallery-item:hover, .gallery-item:focus-visible { transform: none; }
 }
+
+/* Cards read from the top-left, matching the owner's numbering. */
+.service-grid { direction: ltr; }
+.service-grid > * { direction: rtl; }
