@@ -87,7 +87,7 @@ export const siteConfig = {
       { src: "brand/posts/parents.webp", alt: "والدگری حرفه‌ای" },
       { src: "brand/posts/business-coaching.webp", alt: "مشاوره کسب و کار" },
       { src: "brand/posts/talent.webp", alt: "واقعیت‌های استعدادیابی" },
-      { src: "brand/posts/academic-counseling.webp", alt: "مشاوره تحصیلی از نهم تا کنکور" },
+      { src: "brand/posts/academic-counseling.webp", alt: "مشاوره تحصیلی از ششم تا کنکور" },
       { src: "brand/posts/department.webp", alt: "دپارتمان تحصیلی مجتبی حسینیان" },
       { src: "brand/posts/why-us.webp", alt: "چرا حرفه‌ای‌ها مجتبی حسینیان را انتخاب می‌کنند" },
       { src: "brand/banner.jpg", alt: "مشاوره به سبک مجتبی حسینیان" },
