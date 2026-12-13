@@ -65,6 +65,9 @@ export const siteConfig = {
     services: {
       "talent-discovery": "brand/posts/talent.webp",
       parents: "brand/posts/parents.webp",
+      "study-methods": "brand/posts/study-methods.webp",
+      "academic-guidance": "brand/posts/academic-guidance.webp",
+      "business-coaching": "brand/posts/business-coaching.webp",
     } as Record<string, string>,
     instagramPosts: [
       { src: "brand/posts/department.webp", alt: "دپارتمان تحصیلی مجتبی حسینیان" },
@@ -74,7 +77,17 @@ export const siteConfig = {
     ],
     // Gallery files stay local. Add the user's new images here; every image opens uncropped.
     // Example: { src: "brand/gallery/photo-1.webp", alt: "توضیح تصویر" }
-    gallery: [] as { src: string; alt: string }[],
+    gallery: [
+      { src: "brand/posts/konkur-results.webp", alt: "روز اعلام نتایج کنکور و حضور رتبه یک کنکور کشور" },
+      { src: "brand/posts/study-methods.webp", alt: "تدریس مهارت‌های پیشرفته یادگیری" },
+      { src: "brand/posts/academic-guidance.webp", alt: "انتخاب رشته" },
+      { src: "brand/posts/parents.webp", alt: "والدگری حرفه‌ای" },
+      { src: "brand/posts/business-coaching.webp", alt: "مشاوره کسب و کار" },
+      { src: "brand/posts/talent.webp", alt: "واقعیت‌های استعدادیابی" },
+      { src: "brand/posts/department.webp", alt: "دپارتمان تحصیلی مجتبی حسینیان" },
+      { src: "brand/posts/why-us.webp", alt: "چرا حرفه‌ای‌ها مجتبی حسینیان را انتخاب می‌کنند" },
+      { src: "brand/banner.jpg", alt: "مشاوره به سبک مجتبی حسینیان" },
+    ] as { src: string; alt: string }[],
   },
   channels: { eitaa: "", bale: "", telegram: "" }, // Plain profile links only.
   officeHours: [] as OfficeHour[], // TODO: replace with confirmed hours. No hours are assumed.
