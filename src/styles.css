@@ -908,10 +908,10 @@ body:has(.service-mobile-cta) footer {
 }
 @media (max-width: 759px) {
   .site-banner { border-radius: 1.4rem; }
-  /* the poster is packed on phones: the pill sits in the empty top corner, never over the art */
+  /* the pill sits in the bottom-left corner of the banner tile */
   .site-banner-view {
-    top: 8px; bottom: auto; inset-inline-end: 8px;
-    min-height: 26px; padding: 4px 10px; font-size: 10px;
+    top: auto; bottom: 8px; inset-inline-end: 8px;
+    min-height: 24px; padding: 3px 9px; font-size: 9px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
