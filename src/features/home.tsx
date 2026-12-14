@@ -64,12 +64,10 @@ export function HomePage() {
             <div className="hero-badge pb-10">
               <IdCard
                 photo={
-                  siteConfig.counselorPhoto
-                    ? `${import.meta.env.BASE_URL}${siteConfig.counselorPhoto}`
-                    : undefined
+                  siteConfig.counselorPhoto ? `${import.meta.env.BASE_URL}${siteConfig.counselorPhoto}` : undefined
                 }
                 name={siteConfig.counselor}
-                line1="مشاور تحصیلی"
+                line1="مشاور رتبه یک کنکور"
                 line2="همراه دانش‌آموزان و والدین"
                 line3="از شناخت تا انتخاب"
               />
