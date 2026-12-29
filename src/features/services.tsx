@@ -165,6 +165,97 @@ export function ServicePage({ service }: { service: Service }) {
           <p className="max-w-3xl py-5 text-base leading-9 text-muted-foreground">
             {service.intro}
           </p>
+          {service.detailsContent && (
+            <>
+              <div className="grid gap-4 pb-6 md:grid-cols-3">
+                {service.detailsContent.highlights.map((item) => (
+                  <Card key={item.title} className="flex flex-col gap-2">
+                    <h3 className="text-base text-primary">{item.title}</h3>
+                    <p className="text-sm leading-8 text-muted-foreground">{item.text}</p>
+                  </Card>
+                ))}
+              </div>
+              <Section title={service.detailsContent.whyTitle}>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {service.detailsContent.whyItems.map((reason, i) => (
+                    <div
+                      key={reason}
+                      className="flex items-start gap-3 rounded-2xl border border-border bg-secondary/40 p-4"
+                    >
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-black text-primary-foreground">
+                        {toFa(i + 1)}
+                      </span>
+                      <p className="text-sm leading-7">{reason}</p>
+                    </div>
+                  ))}
+                </div>
+                {service.detailsContent.whyFootnote && (
+                  <p className="mt-4 text-xs font-medium text-primary">
+                    {service.detailsContent.whyFootnote}
+                  </p>
+                )}
+              </Section>
+              <Section title={service.detailsContent.modelsTitle}>
+                <div className="grid gap-4 lg:grid-cols-3">
+                  {service.detailsContent.modelGroups.map((group) => (
+                    <Card key={group.title} className="flex flex-col gap-4">
+                      <h3 className="border-b border-border pb-3 text-base text-primary">
+                        {group.title}
+                      </h3>
+                      <ul className="space-y-2.5">
+                        {group.items.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 text-sm leading-7">
+                            <Check className="mt-1 size-4 shrink-0 text-primary" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </Card>
+                  ))}
+                </div>
+              </Section>
+              <Section title={service.detailsContent.planner.title}>
+                <p className="max-w-3xl text-sm leading-8 text-muted-foreground">
+                  {service.detailsContent.planner.intro}
+                </p>
+                <Card className="mt-5">
+                  <h3 className="mb-3 text-sm text-primary">
+                    {service.detailsContent.planner.dimensionsTitle}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {service.detailsContent.planner.dimensions.map((dim) => (
+                      <Pill key={dim}>{dim}</Pill>
+                    ))}
+                  </div>
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    {service.detailsContent.planner.dimensionsNote}
+                  </p>
+                </Card>
+                <div className="mt-6">
+                  <h3 className="mb-2 text-base">{service.detailsContent.planner.benefitsTitle}</h3>
+                  <p className="mb-4 max-w-3xl text-sm leading-8 text-muted-foreground">
+                    {service.detailsContent.planner.benefitsIntro}
+                  </p>
+                  <Accordion type="single" collapsible defaultValue="0">
+                    {service.detailsContent.planner.benefits.map((b, i) => (
+                      <AccordionItem key={b.title} value={String(i)}>
+                        <AccordionTrigger className="text-start text-sm leading-7">
+                          {toFa(i + 1)}. {b.title}
+                        </AccordionTrigger>
+                        <AccordionContent className="text-sm leading-8 text-muted-foreground">
+                          {b.text}
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </div>
+                <div className="mt-5 rounded-2xl border border-primary/30 bg-secondary/50 p-5">
+                  <p className="mb-1 text-xs font-bold text-primary">کلام آخر</p>
+                  <p className="text-sm leading-8">{service.detailsContent.planner.closing}</p>
+                </div>
+              </Section>
+            </>
+          )}
           <Section title="این خدمت برای چه کسی است؟">
             <div className="grid gap-4 md:grid-cols-3">
               {service.forWho.map((w) => (
