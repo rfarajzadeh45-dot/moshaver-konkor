@@ -80,7 +80,35 @@ export const siteConfig = {
     ],
     // Gallery files stay local. Add the user's new images here; every image opens uncropped.
     // Example: { src: "brand/gallery/photo-1.webp", alt: "توضیح تصویر" }
+    topRankPhotos: [
+      { src: "brand/gallery/top-rank-1.webp", alt: "رتبه یک کنکور در کنار مشاور" },
+      { src: "brand/gallery/top-rank-2.webp", alt: "جشن رتبه یک کنکور همراه خانواده" },
+      { src: "brand/gallery/top-rank-3.webp", alt: "عکس یادگاری رتبه یک کنکور" },
+    ] as { src: string; alt: string }[],
+    serviceGalleries: {
+      "academic-counseling": [
+        { src: "brand/gallery/konkur-results-poster.webp", alt: "نتایج و قبولی‌های کنکور" },
+      ],
+      "academic-guidance": [
+        { src: "brand/gallery/entekhab-reshte-roadmap-a4.webp", alt: "نقشه راه انتخاب رشته در ۱۴ مرحله" },
+        { src: "brand/gallery/entekhab-reshte-roadmap-square.webp", alt: "مراحل انتخاب رشته و نقشه راه" },
+        { src: "brand/gallery/entekhab-reshte-story-1.webp", alt: "پوستر خدمات انتخاب رشته ۱۴۰۵" },
+        { src: "brand/gallery/entekhab-reshte-story-2.webp", alt: "پوستر انتخاب رشته کنکور ۱۴۰۵" },
+        { src: "brand/gallery/entekhab-reshte-poster-blue.webp", alt: "معرفی انتخاب رشته ۱۴۰۵" },
+        { src: "brand/gallery/entekhab-reshte-poster-dark.webp", alt: "پوستر مشاوره و انتخاب رشته" },
+      ],
+    } as Record<string, { src: string; alt: string }[]>,
     gallery: [
+      { src: "brand/gallery/top-rank-1.webp", alt: "رتبه یک کنکور در کنار مشاور" },
+      { src: "brand/gallery/top-rank-2.webp", alt: "جشن رتبه یک کنکور همراه خانواده" },
+      { src: "brand/gallery/top-rank-3.webp", alt: "عکس یادگاری رتبه یک کنکور" },
+      { src: "brand/gallery/konkur-results-poster.webp", alt: "نتایج و قبولی‌های کنکور" },
+      { src: "brand/gallery/entekhab-reshte-roadmap-a4.webp", alt: "نقشه راه انتخاب رشته در ۱۴ مرحله" },
+      { src: "brand/gallery/entekhab-reshte-roadmap-square.webp", alt: "مراحل انتخاب رشته و نقشه راه" },
+      { src: "brand/gallery/entekhab-reshte-story-1.webp", alt: "پوستر خدمات انتخاب رشته ۱۴۰۵" },
+      { src: "brand/gallery/entekhab-reshte-story-2.webp", alt: "پوستر انتخاب رشته کنکور ۱۴۰۵" },
+      { src: "brand/gallery/entekhab-reshte-poster-blue.webp", alt: "معرفی انتخاب رشته ۱۴۰۵" },
+      { src: "brand/gallery/entekhab-reshte-poster-dark.webp", alt: "پوستر مشاوره و انتخاب رشته" },
       { src: "brand/posts/konkur-results.webp", alt: "روز اعلام نتایج کنکور و حضور رتبه یک کنکور کشور" },
       { src: "brand/posts/study-methods.webp", alt: "تدریس مهارت‌های پیشرفته یادگیری" },
       { src: "brand/posts/academic-guidance.webp", alt: "انتخاب رشته" },

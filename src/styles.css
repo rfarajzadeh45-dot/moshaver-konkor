@@ -933,18 +933,16 @@ body:has(.service-mobile-cta) footer {
   border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
 }
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  columns: 3;
+  column-gap: 20px;
 }
 .gallery-item {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   min-width: 0;
-  aspect-ratio: 4 / 5;
+  margin-bottom: 20px;
+  break-inside: avoid;
   overflow: hidden;
   padding: 0;
   border: 1px solid var(--border);
@@ -960,8 +958,36 @@ body:has(.service-mobile-cta) footer {
 .gallery-item > img {
   display: block;
   width: 100%;
+  height: auto;
+}
+.top-rank-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.top-rank-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--card) 72%, var(--background));
+  cursor: zoom-in;
+  transition: transform .3s ease, border-color .3s ease;
+}
+.top-rank-item:hover, .top-rank-item:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+.top-rank-item > img {
+  display: block;
+  width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 .gallery-expand {
   position: absolute;
@@ -993,12 +1019,15 @@ body:has(.service-mobile-cta) footer {
 @media (max-width: 800px) {
   .about-hero, .guide-layout { grid-template-columns: minmax(0, 1fr); }
   .about-portrait { max-width: 260px; margin-inline: auto; }
-  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .gallery-item { border-radius: 1rem; }
+  .gallery-grid { columns: 2; column-gap: 12px; }
+  .gallery-item { margin-bottom: 12px; border-radius: 1rem; }
+  .top-rank-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .top-rank-item { border-radius: 1rem; }
+  .top-rank-item > img { height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery-item { transition: none; }
-  .gallery-item:hover, .gallery-item:focus-visible { transform: none; }
+  .gallery-item, .top-rank-item { transition: none; }
+  .gallery-item:hover, .gallery-item:focus-visible, .top-rank-item:hover, .top-rank-item:focus-visible { transform: none; }
 }
 
 /* Cards read from the top-left, matching the owner's numbering. */

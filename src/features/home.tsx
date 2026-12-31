@@ -1,6 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { PageShell, FrameSection, DoodleBackground, IdCard } from "@/components/brand";
+import { Expand } from "lucide-react";
+import { PageShell, FrameSection, DoodleBackground, IdCard, Section } from "@/components/brand";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { ServiceSelector } from "@/components/service-selector";
 import { services } from "@/data/services";
 import { siteConfig } from "@/config/siteConfig";
@@ -75,6 +83,36 @@ export function HomePage() {
           </div>
         </FrameSection>
       </div>
+
+      {siteConfig.images.topRankPhotos.length > 0 && (
+        <Section title="رتبه یک کنکور">
+          <div className="top-rank-grid">
+            {siteConfig.images.topRankPhotos.map((item) => (
+              <Dialog key={item.src}>
+                <DialogTrigger asChild>
+                  <button type="button" className="top-rank-item" aria-label={`بزرگ‌نمایی ${item.alt}`}>
+                    <img
+                      src={`${import.meta.env.BASE_URL}${item.src}`}
+                      alt={item.alt}
+                      decoding="async"
+                    />
+                    <span className="gallery-expand" aria-hidden="true"><Expand /></span>
+                  </button>
+                </DialogTrigger>
+                <DialogContent dir="rtl" className="max-w-3xl rounded-3xl">
+                  <DialogTitle>{item.alt}</DialogTitle>
+                  <DialogDescription>تصویر کامل و بدون برش</DialogDescription>
+                  <img
+                    src={`${import.meta.env.BASE_URL}${item.src}`}
+                    alt={item.alt}
+                    className="max-h-[75vh] w-full rounded-2xl object-contain"
+                  />
+                </DialogContent>
+              </Dialog>
+            ))}
+          </div>
+        </Section>
+      )}
     </PageShell>
   );
 }

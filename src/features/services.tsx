@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, ArrowLeft, Phone, Send } from "lucide-react";
+import { Check, ArrowLeft, Expand, Phone, Send } from "lucide-react";
 import { type Service, services, audienceLabels } from "@/data/services";
 import { siteConfig } from "@/config/siteConfig";
 import {
@@ -78,6 +78,7 @@ export function ServicePage({ service }: { service: Service }) {
   ];
   const hasDetails = Object.values(details).some((v) => (Array.isArray(v) ? v.length > 0 : !!v));
   const booking = { service: service.slug, ...(mode ? { mode } : {}) };
+  const serviceGallery = siteConfig.images.serviceGalleries[service.slug] ?? [];
   return (
     <>
       <div className="service-switcher no-print">
@@ -255,6 +256,36 @@ export function ServicePage({ service }: { service: Service }) {
                 </div>
               </Section>
             </>
+          )}
+          {serviceGallery.length > 0 && (
+            <Section title="پوسترها و راهنمای تصویری">
+              <div className="gallery-grid">
+                {serviceGallery.map((item) => (
+                  <Dialog key={item.src}>
+                    <DialogTrigger asChild>
+                      <button type="button" className="gallery-item" aria-label={`بزرگ‌نمایی ${item.alt}`}>
+                        <img
+                          src={`${import.meta.env.BASE_URL}${item.src}`}
+                          alt={item.alt}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="gallery-expand" aria-hidden="true"><Expand /></span>
+                      </button>
+                    </DialogTrigger>
+                    <DialogContent dir="rtl" className="max-w-3xl rounded-3xl">
+                      <DialogTitle>{item.alt}</DialogTitle>
+                      <DialogDescription>تصویر کامل و بدون برش</DialogDescription>
+                      <img
+                        src={`${import.meta.env.BASE_URL}${item.src}`}
+                        alt={item.alt}
+                        className="max-h-[75vh] w-full rounded-2xl object-contain"
+                      />
+                    </DialogContent>
+                  </Dialog>
+                ))}
+              </div>
+            </Section>
           )}
           <Section title="این خدمت برای چه کسی است؟">
             <div className="grid gap-4 md:grid-cols-3">
